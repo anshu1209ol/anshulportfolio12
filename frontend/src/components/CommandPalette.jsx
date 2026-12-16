@@ -11,9 +11,15 @@ const NAV_COMMANDS = [
   { id: 'go-contact', label: 'Contact & Services', href: '#contact', group: 'Sections' },
 ];
 
-const CommandPalette = ({ isOpen, onClose, onSelectSystem, onReplayIntro }) => {
+const CommandPalette = ({
+  isOpen,
+  onClose,
+  onSelectSystem,
+  onReplayIntro,
+  blueprintOn,
+  onToggleBlueprint,
+}) => {
   const [query, setQuery] = useState('');
-  const [blueprintOn, setBlueprintOn] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -52,12 +58,7 @@ const CommandPalette = ({ isOpen, onClose, onSelectSystem, onReplayIntro }) => {
       label: `Easter Egg: ${blueprintOn ? 'Disable' : 'Enable'} Blueprint Grid Overlay`,
       group: 'Easter Eggs',
       action: () => {
-        const next = !blueprintOn;
-        setBlueprintOn(next);
-        document.body.style.backgroundImage = next
-          ? 'linear-gradient(to right, rgba(45,212,191,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(45,212,191,0.05) 1px, transparent 1px)'
-          : '';
-        document.body.style.backgroundSize = next ? '40px 40px' : '';
+        if (onToggleBlueprint) onToggleBlueprint();
         onClose();
       },
     },

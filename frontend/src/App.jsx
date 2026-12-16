@@ -18,6 +18,7 @@ function App() {
   const [selectedServiceTopic, setSelectedServiceTopic] = useState('');
   const [replayTrigger, setReplayTrigger] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [blueprintOn, setBlueprintOn] = useState(false);
 
   const handleReplayIntro = () => {
     sessionStorage.removeItem('ansul_intro_seen');
@@ -36,7 +37,11 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-void text-text-primary selection:bg-cool selection:text-void">
+    <div
+      className={`min-h-screen bg-void text-text-primary selection:bg-cool selection:text-void ${
+        blueprintOn ? 'blueprint-overlay' : ''
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-cool focus:text-void focus:text-xs"
@@ -54,6 +59,8 @@ function App() {
         onClose={() => setPaletteOpen(false)}
         onSelectSystem={setSelectedSystemId}
         onReplayIntro={handleReplayIntro}
+        blueprintOn={blueprintOn}
+        onToggleBlueprint={() => setBlueprintOn((p) => !p)}
       />
 
       <main id="main-content">

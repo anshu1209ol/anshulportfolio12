@@ -96,7 +96,7 @@ const ProcessSculpture = ({
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.88,
-      wireframe: wireframeOnly,
+      wireframe: propsRef.current.wireframeOnly,
     });
 
     const edgeMaterial = new THREE.LineBasicMaterial({
