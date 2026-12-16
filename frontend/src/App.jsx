@@ -15,6 +15,10 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PlaygroundPage = lazy(() => import('./pages/PlaygroundPage'));
 const CredentialsPage = lazy(() => import('./pages/CredentialsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const ExplorePage = lazy(() => import('./pages/ExplorePage'));
+const JournalPage = lazy(() => import('./pages/JournalPage'));
+const RecruiterPage = lazy(() => import('./pages/RecruiterPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const MotionDiv = motion.div;
 
@@ -105,10 +109,11 @@ const AppShell = () => {
                 <Route path="/playground" element={<PlaygroundPage />} />
                 <Route path="/credentials" element={<CredentialsPage />} />
                 <Route path="/contact" element={<ContactPage />} />
-                <Route
-                  path="*"
-                  element={<HomePage key={replayTrigger} onReplayIntro={handleReplayIntro} />}
-                />
+                <Route path="/explore" element={<ExplorePage />} />
+                <Route path="/journal" element={<JournalPage />} />
+                <Route path="/journal/:slug" element={<JournalPage />} />
+                <Route path="/recruiter" element={<RecruiterPage />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </MotionDiv>

@@ -9,9 +9,12 @@ const ROUTE_COMMANDS = [
   { id: 'r-workbench', label: 'Workbench — Architecture Explorer', to: '/workbench', group: 'Routes' },
   { id: 'r-lab', label: 'Innovation Lab — Experiments & Demos', to: '/lab', group: 'Routes' },
   { id: 'r-playground', label: 'Creative Playground — 3D, Sorting, Motion', to: '/playground', group: 'Routes' },
-  { id: 'r-about', label: 'About — Personal Journey & Passport', to: '/about', group: 'Routes' },
-  { id: 'r-credentials', label: 'Credentials — Certificates & Résumé', to: '/credentials', group: 'Routes' },
-  { id: 'r-contact', label: 'Contact — Enquiries & Services', to: '/contact', group: 'Routes' },
+  { id: 'r-explore', label: 'Explore — 3D Spatial Universe', to: '/explore', group: 'Routes' },
+  { id: 'r-journal', label: 'Developer Journal — Engineering Notes', to: '/journal', group: 'Routes' },
+  { id: 'r-about', label: 'About — Personal Journey & Identity Card', to: '/about', group: 'Routes' },
+  { id: 'r-credentials', label: 'Credentials — Certificates & Résumé PDF', to: '/credentials', group: 'Routes' },
+  { id: 'r-recruiter', label: 'Recruiter Quick View', to: '/recruiter', group: 'Routes' },
+  { id: 'r-contact', label: 'Contact — Project Configurator & Enquiries', to: '/contact', group: 'Routes' },
 ];
 
 const CommandPalette = ({

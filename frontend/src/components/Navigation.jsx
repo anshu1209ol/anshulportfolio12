@@ -11,9 +11,12 @@ const NAV_ITEMS = [
   { label: 'Workbench', to: '/workbench', preview: 'Fullscreen interactive architecture explorer.' },
   { label: 'Innovation Lab', to: '/lab', preview: 'Verified experiments, entropy & flood risk.' },
   { label: 'Playground', to: '/playground', preview: 'Geometry studio, sorting visualizer & motion canvas.' },
-  { label: 'About', to: '/about', preview: 'Personal journey, B.Tech IT & Arunya NGO.' },
-  { label: 'Credentials', to: '/credentials', preview: 'MongoDB certificates archive & résumé.' },
-  { label: 'Contact', to: '/contact', preview: 'Professional & freelance enquiries.' },
+  { label: 'Explore 3D', to: '/explore', preview: 'Spatial 3D universe connecting projects & skills.' },
+  { label: 'Journal', to: '/journal', preview: 'Engineering notes and development milestones.' },
+  { label: 'About', to: '/about', preview: 'Personal journey, identity card & B.Tech IT.' },
+  { label: 'Credentials', to: '/credentials', preview: 'MongoDB certificates archive & résumé PDF.' },
+  { label: 'Recruiter View', to: '/recruiter', preview: 'Fast, concise overview for hiring teams.' },
+  { label: 'Contact', to: '/contact', preview: 'Project brief configurator & enquiries.' },
 ];
 
 const QUICK_LINKS = [

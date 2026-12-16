@@ -21,9 +21,9 @@ const Contact = ({ selectedTopic = '' }) => {
       setEnquiryType('Freelance Project');
       setFormData((prev) => ({
         ...prev,
-        message: prev.message
-          ? prev.message
-          : `Interested in discussing: ${selectedTopic}.\n\nProject details: `,
+        message: selectedTopic.includes('Project Type:')
+          ? selectedTopic
+          : prev.message || `Interested in discussing: ${selectedTopic}.\n\nProject details: `,
       }));
     }
   }, [selectedTopic]);

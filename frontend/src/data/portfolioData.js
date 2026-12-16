@@ -19,12 +19,12 @@ export const PROFILE = {
 };
 
 export const RESUME_CONFIG = {
-  available: false,
+  available: true,
   fileName: 'Anshul_Sikarwar_Resume_ATS.pdf',
-  pdfUrl: '',
+  pdfUrl: '/resume/Anshul_Sikarwar_Resume_ATS.pdf',
   lastUpdated: '2026',
   note:
-    'Structured engineering dossier aligned with the latest résumé. Print this page as a clean dossier or request the PDF directly via email.',
+    'Verified résumé PDF available for in-browser viewing or direct download.',
 };
 
 export const WORKBENCH_SYSTEMS = [
@@ -462,6 +462,36 @@ export const ABOUT_STORY = {
   aspirations:
     'My goal is to work on impactful full-stack and AI-integrated products where thoughtful interface design meets dependable engineering.',
 };
+
+export const JOURNAL_ENTRIES = [
+  {
+    slug: 'serverless-mongodb-hardening-fastify',
+    title: 'Hardening Serverless MongoDB Connectivity in Fastify',
+    category: 'Backend Architecture',
+    date: '2026',
+    readTime: '3 min read',
+    summary:
+      'Replacing hardcoded localhost fallbacks and process.exit() calls with cached connection promises and safe 503 degradation.',
+    body: [
+      'In serverless runtimes like Vercel Node, calling process.exit(1) when a database connection fails crashes the entire invocation rather than returning a structured HTTP error.',
+      'By caching a single connectionPromise on mongoose.connect() and checking mongoose.connection.readyState === 1, concurrent cold-start requests share the same handshake while missing MONGO_URI configurations degrade safely to HTTP 503.',
+      'On the contact endpoint, combining client-side constraints with server-side length/email validation, a honeypot field, and per-IP window rate limiting prevents noisy automated submissions without adding external cache dependencies.',
+    ],
+  },
+  {
+    slug: 'agrolink-multi-tier-architecture',
+    title: 'Separating Marketplace APIs and Python Inference in AgroLink AI',
+    category: 'System Design',
+    date: '2025',
+    readTime: '3 min read',
+    summary:
+      'Structuring React/TypeScript, Expo mobile, Node/Express, Supabase, and Flask into clear service boundaries.',
+    body: [
+      'AgroLink AI spans four distinct folders: a Vite + React + TypeScript web dashboard, an Expo mobile client, an Express API server, and a Python Flask price-suggestion service.',
+      'Keeping transactional farmer verification and listing queries in Express + Supabase PostgreSQL while isolating rate estimation behind a lightweight Flask endpoint allows each runtime to use its native ecosystem cleanly.',
+    ],
+  },
+];
 
 export const EDUCATION = [
   {
