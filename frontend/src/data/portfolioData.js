@@ -280,11 +280,18 @@ export const WORKBENCH_SYSTEMS = [
 export const PROJECTS = [
   {
     id: 'agrolink-ai',
+    slug: 'agrolink-ai',
+    workbenchId: 'agrolink-ai',
+    category: 'Full-Stack',
+    accent: '#22c55e',
     title: 'AgroLink AI — Multi-Tier Agriculture Platform',
     status: 'Prototype / Demo',
     year: '2025',
     tagline:
       'Farmer-to-consumer platform with React + TypeScript web dashboard, Expo mobile app, Express + Supabase/Firebase backend, and Flask price-suggestion service.',
+    whyCreated:
+      'Explore how direct-to-buyer marketplaces, farmer identity verification, and regional rate guidance can reduce friction in agricultural supply chains.',
+    intendedUsers: 'Small-scale farmers, regional produce retailers, and agricultural equipment owners.',
     problem:
       'Small-scale farmers lose margin to supply-chain intermediaries and lack transparent price guidance and shared equipment access.',
     objective:
@@ -293,19 +300,33 @@ export const PROJECTS = [
       'Built the React + TypeScript web dashboard, React Native Expo app, Express API with Supabase PostgreSQL & Firebase Admin integration, and the Python Flask price service.',
     architecture:
       'Monorepo with `web-app` (React + TypeScript), `mobile-app` (Expo), `backend` (Node/Express + Supabase + Firebase Admin), and `ai-engine` (Python Flask).',
+    decisions:
+      'Separated relational Supabase queries (`profiles`) and Express API routes from the Python Flask microservice so each service can evolve independently.',
     challenges:
-      'Coordinating relational Supabase schemas (`profiles`, listings) alongside Firebase cloud configuration and a separate Python microservice.',
+      'Coordinating relational Supabase schemas alongside Firebase cloud configuration and a separate Python microservice.',
+    futureImprovements: [
+      'Connect live regional mandi APIs to replace static `MARKET_RATES` estimation in `ai-engine/app.py`.',
+      'Complete end-to-end automated integration tests across web, mobile, and Express.',
+    ],
+    screenshot: null,
     tech: ['React.js', 'TypeScript', 'React Native (Expo)', 'Node.js', 'Express.js', 'Supabase', 'Firebase', 'Python (Flask)'],
     github: 'https://github.com/anshu1209ol/AgroLink',
     live: null,
   },
   {
     id: 'floodguard-ai',
+    slug: 'floodguard-ai',
+    workbenchId: 'floodguard-ai',
+    category: 'AI & ML',
+    accent: '#38bdf8',
     title: 'FloodGuard AI — Flood Risk Prediction System',
     status: 'Research / Demo',
     year: '2025',
     tagline:
       'Research/demonstration flood prediction system analyzing 20 environmental factors via FastAPI + Scikit-learn/XGBoost with Leaflet spatial maps and alert stubs.',
+    whyCreated:
+      'Investigate how multi-factor environmental datasets can be paired with fast web APIs and spatial map visualizations for early risk awareness.',
+    intendedUsers: 'Disaster preparedness researchers, local monitoring teams, and academic reviewers.',
     problem:
       'Regional flood monitoring requires accessible risk probability estimation tools that combine multi-factor inputs with spatial map visualization.',
     objective:
@@ -314,19 +335,33 @@ export const PROJECTS = [
       'Implemented the FastAPI prediction service (`flood_model.pkl` + `scaler.pkl`), Pydantic 20-feature validation, React + Leaflet + Chart.js dashboard, and Expo mobile prototype.',
     architecture:
       'React + Vite frontend (Leaflet, Chart.js, Three.js) communicating with a Python FastAPI backend (`backend/main.py`) and BackgroundTasks email alert stub.',
+    decisions:
+      'Used Pydantic `FloodFeatures` schema validation and FastAPI `BackgroundTasks` so high-risk alert dispatch never blocks prediction responses.',
     challenges:
-      'Validating 20 environmental inputs cleanly and keeping high-risk alert dispatch asynchronous via FastAPI BackgroundTasks.',
+      'Validating 20 environmental inputs cleanly and keeping high-risk alert dispatch asynchronous.',
+    futureImprovements: [
+      'Integrate live meteorological APIs (e.g., OpenWeather) with automated feature mapping.',
+      'Configure production SMTP/webhook delivery outside local demonstration stubs.',
+    ],
+    screenshot: '/projects/floodguard-feature-importance.png',
     tech: ['React.js', 'Python', 'FastAPI', 'Scikit-learn', 'XGBoost', 'Leaflet', 'Three.js'],
     github: 'https://github.com/anshu1209ol/FloodGuardAi',
     live: null,
   },
   {
     id: 'taskflow-ai',
+    slug: 'taskflow-ai',
+    workbenchId: null,
+    category: 'Cloud App',
+    accent: '#a78bfa',
     title: 'TaskFlow — Cloud-Based Task Manager',
     status: 'Verification Pending',
     year: '2025',
     tagline:
       'Cloud-synced task management application listed on résumé (public repository verification pending).',
+    whyCreated:
+      'Build a lightweight multi-device task organizer backed by real-time cloud synchronization.',
+    intendedUsers: 'Students and individual developers organizing daily tasks across desktop and mobile.',
     problem:
       'Local-only task lists fail to stay synchronized across devices without user-scoped cloud persistence.',
     objective:
@@ -335,33 +370,98 @@ export const PROJECTS = [
       'Listed on résumé as designed and built with React.js, Firebase Firestore, and Tailwind CSS alongside a system design report; public source repository is pending upload/verification.',
     architecture:
       'React.js SPA with Firebase Authentication and Cloud Firestore (source code verification pending).',
+    decisions:
+      'Focused on real-time Firestore listeners and user-scoped security rules.',
     challenges:
       'Public repository not yet published on GitHub (`anshu1209ol`), so implementation details are pending code verification.',
+    futureImprovements: [
+      'Publish source code repository and system design documentation for public inspection.',
+    ],
+    screenshot: null,
     tech: ['React.js', 'Firebase', 'Tailwind CSS'],
     github: null,
     live: null,
   },
   {
     id: 'ansul-exe',
+    slug: 'ansul-exe',
+    workbenchId: 'ansul-exe-platform',
+    category: 'Full-Stack',
+    accent: '#e86a42',
     title: 'Ansul.exe Portfolio & API',
     status: 'Completed',
     year: '2026',
-    tagline: 'Full-stack engineering monograph and serverless Fastify + MongoDB backend.',
+    tagline: 'Multi-page interactive React + Three.js platform backed by a hardened Fastify + MongoDB serverless API.',
+    whyCreated:
+      'Create an expressive personal engineering platform that demonstrates real full-stack, 3D, and architectural craft.',
+    intendedUsers: 'Engineering recruiters, technical collaborators, and freelance clients.',
     problem:
       'Standard developer portfolios often rely on static mocks, expose hardcoded fallback URIs, or hide broken contact and document flows.',
     objective:
-      'Build an original, fast, database-backed personal platform with honest API states, hardened validation, and an interactive architecture workbench.',
+      'Build an original, fast, database-backed personal platform with honest API states, hardened validation, and interactive architecture exploration.',
     contribution:
-      'Designed and implemented the React + Vite frontend, refactored the Fastify serverless backend, removed unsafe DB fallbacks, and added rate-limited contact persistence.',
+      'Designed and implemented the multi-page React + Vite + Three.js frontend, refactored the Fastify serverless backend, removed unsafe DB fallbacks, and added rate-limited contact persistence.',
     architecture:
-      'React 19 SPA communicating via a centralized fetch client to Fastify 5 serverless endpoints backed by Mongoose and MongoDB.',
+      'React 19 SPA with React Router communicating via a centralized fetch client to Fastify 5 serverless endpoints backed by Mongoose and MongoDB.',
+    decisions:
+      'Lazy-loaded Three.js and React Flow chunks per route so initial page loads stay fast while delivering rich interactive pages.',
     challenges:
       'Handling Vercel serverless cold starts and connection reuse without leaking credentials or crashing when environment variables are absent.',
-    tech: ['React', 'Tailwind CSS', 'Fastify', 'MongoDB', 'Mongoose', 'Vercel'],
+    futureImprovements: [
+      'Connect staging and production MongoDB Atlas snapshots with automated CI verification.',
+    ],
+    screenshot: null,
+    tech: ['React', 'React Router', 'Three.js', 'Fastify', 'MongoDB', 'Mongoose', 'Vercel'],
     github: 'https://github.com/anshu1209ol/anshulportfolio12',
     live: 'https://www.anshulsingh.me/',
   },
 ];
+
+export const EXPERIMENTS = [
+  {
+    id: 'password-entropy',
+    title: 'Local Password Strength & Entropy Analysis',
+    stage: 'Verified Tool',
+    demoKey: 'password',
+    objective:
+      'Evaluate password resilience locally in the browser using character-pool entropy and predictable-pattern detection without transmitting input.',
+    approach:
+      'Calculates Shannon-style pool bit-entropy across character classes and flags repeated characters or common keyboard/numeric sequences.',
+    findings:
+      'Length above 12 characters combined with mixed symbol classes provides stronger entropy gains than short complex strings.',
+    limitations:
+      'Client-side heuristic check only; does not query external breached-password databases (e.g., HaveIBeenPwned) to preserve zero network transmission.',
+    repo: 'https://github.com/anshu1209ol/Password-Strength-Analyzer',
+  },
+  {
+    id: 'flood-threshold-sim',
+    title: '20-Factor Flood Risk Threshold Research',
+    stage: 'Research Prototype',
+    demoKey: 'flood',
+    objective:
+      'Study how rainfall intensity, drainage quality, deforestation, and urbanization shift ensemble flood probability across severity bands.',
+    approach:
+      'Mirrors the `FloodFeatures` input schema and `calculate_severity()` thresholds (<0.40 Low, 0.40–0.70 Moderate, >0.70 High) from `FloodGuardAi`.',
+    findings:
+      'Combining monsoon intensity with drainage degradation rapidly pushes probability past the 0.70 alert threshold.',
+    limitations:
+      'Interactive browser widget is an illustrative weighted simulation rather than live inference against the 335 MB pickled `flood_model.pkl` artifact.',
+    repo: 'https://github.com/anshu1209ol/FloodGuardAi',
+  },
+];
+
+export const ABOUT_STORY = {
+  intro:
+    "I'm Ansul, a Full Stack Web Developer based in Gwalior, Madhya Pradesh, currently pursuing a B.Tech in Information Technology at Amity University, Gwalior (2024–2028).",
+  interests:
+    'I enjoy building complete software systems — from responsive React and TypeScript interfaces down to REST APIs, database schemas, and applied machine-learning services.',
+  experienceNote:
+    'In 2025, I handled Operations & Website Management at Arunya NGO, managing content updates, hosting, domain uptime, and responsive improvements while coordinating with faculty and volunteer teams.',
+  learning:
+    'Right now, I am strengthening Data Structures & Algorithms, TypeScript, Next.js, and production backend reliability.',
+  aspirations:
+    'My goal is to work on impactful full-stack and AI-integrated products where thoughtful interface design meets dependable engineering.',
+};
 
 export const EDUCATION = [
   {

@@ -1,49 +1,50 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ArrowDownRight, ArrowUpRight, FileText, FlaskConical, Layers, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Compass, FileText, FlaskConical, Layers, RotateCcw } from 'lucide-react';
 import profilePic from '../assets/Anshul.png';
 
 const ProcessSculpture = lazy(() => import('./ProcessSculpture'));
 
-const GLASS_CARDS = [
+const PORTAL_CARDS = [
   {
-    id: 'gc-agrolink',
+    id: 'portal-agrolink',
     title: 'AgroLink AI',
-    meta: 'Featured Build',
-    href: '#work',
+    meta: 'Case Study →',
+    to: '/projects/agrolink-ai',
     icon: Layers,
     accent: 'text-warm',
-    pos: 'lg:top-[18%] lg:right-[3%]',
+    pos: 'lg:top-[16%] lg:right-[3%]',
     depth: 18,
     delay: '0s',
   },
   {
-    id: 'gc-lab',
+    id: 'portal-lab',
     title: 'Innovation Lab',
-    meta: '3 Live Demos',
-    href: '#lab',
+    meta: 'Experiments →',
+    to: '/lab',
     icon: FlaskConical,
     accent: 'text-cool',
-    pos: 'lg:bottom-[20%] lg:right-[4%]',
+    pos: 'lg:bottom-[21%] lg:right-[4%]',
     depth: 26,
     delay: '1.5s',
   },
   {
-    id: 'gc-stack',
-    title: 'React · Node · Python',
-    meta: 'Architecture Stage',
-    href: '#architecture',
-    icon: Sparkles,
+    id: 'portal-playground',
+    title: 'Playground',
+    meta: '3D, Sort & Motion →',
+    to: '/playground',
+    icon: Compass,
     accent: 'text-text-primary',
-    pos: 'lg:top-[14%] lg:left-[38%]',
+    pos: 'lg:top-[13%] lg:left-[38%]',
     depth: 14,
     delay: '0.8s',
   },
   {
-    id: 'gc-resume',
-    title: 'Passport & Résumé',
-    meta: 'B.Tech IT · 2024–2028',
-    href: '#profile',
+    id: 'portal-about',
+    title: 'About & Résumé',
+    meta: 'B.Tech IT · 2024–2028 →',
+    to: '/about',
     icon: FileText,
     accent: 'text-warm',
     pos: 'lg:bottom-[10%] lg:left-[34%]',
@@ -70,9 +71,7 @@ const Hero = ({ onReplayIntro }) => {
   const timelineRef = useRef(null);
 
   const startTimeline = () => {
-    if (timelineRef.current) {
-      timelineRef.current.kill();
-    }
+    if (timelineRef.current) timelineRef.current.kill();
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -89,13 +88,10 @@ const Hero = ({ onReplayIntro }) => {
       gsap.set('.hero-controls', { opacity: 0, y: 16 });
       gsap.set('.hero-glass-card', { opacity: 0, scale: 0.92, y: 16 });
 
-      // 0.0-0.5s spark -> 0.5-1.5s assemble
       tl.call(() => setPhase('assemble'), null, 0.45)
-        // 1.5-2.1s reveal colourful wordmark + mantra
         .call(() => setPhase('dissolve'), null, 1.45)
         .to('.hero-wordmark', { opacity: 1, yPercent: 0, duration: 0.65, ease: 'power4.out' }, 1.45)
         .to('.hero-mantra', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 1.6)
-        // 2.1-2.8s reveal colour portrait, floating glass cards, and controls
         .call(() => setPhase('resting'), null, 2.05)
         .to(
           '.hero-photo-layer',
@@ -130,7 +126,6 @@ const Hero = ({ onReplayIntro }) => {
     };
   }, []);
 
-  // Pointer parallax for wordmark & floating glass cards
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
@@ -190,12 +185,10 @@ const Hero = ({ onReplayIntro }) => {
       onPointerMove={handleSectionPointer}
       className="relative min-h-screen flex items-center bg-void pt-20 pb-16 overflow-hidden border-b border-hairline"
     >
-      {/* Continuous Interactive 3D Folded-Surface Sculpture */}
       <Suspense fallback={null}>
         <ProcessSculpture phase={phase} />
       </Suspense>
 
-      {/* Subtle Pointer-Responsive Chromatic Light */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -204,7 +197,6 @@ const Hero = ({ onReplayIntro }) => {
         }}
       />
 
-      {/* Immediate Skip Intro Control */}
       {introPlaying && (
         <button
           type="button"
@@ -217,7 +209,6 @@ const Hero = ({ onReplayIntro }) => {
 
       <div ref={cardsContainerRef} className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full">
         <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-          {/* Natural Colour Portrait (Masked Integration, No Rectangular Card) */}
           <div className="lg:col-start-6 lg:col-span-5 order-1 lg:order-2 flex justify-center">
             <div className="hero-photo-layer relative w-full max-w-[400px] aspect-[3/3.8] overflow-hidden">
               <img
@@ -235,7 +226,6 @@ const Hero = ({ onReplayIntro }) => {
             </div>
           </div>
 
-          {/* Colourful Wordmark & Concise Identity */}
           <div className="lg:col-start-1 lg:col-span-6 lg:row-start-1 order-2 lg:order-1 relative z-20">
             <div ref={wordmarkRef} className="select-none">
               <h1 className="hero-wordmark font-display font-extrabold text-[3.4rem] sm:text-[5.5rem] lg:text-[7rem] leading-[0.88] tracking-tighter">
@@ -262,13 +252,20 @@ const Hero = ({ onReplayIntro }) => {
               </p>
 
               <div className="hero-controls pt-2 flex flex-wrap items-center gap-5">
-                <a
-                  href="#work"
+                <Link
+                  to="/projects"
                   className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-warm to-[#d9532f] text-void text-sm font-semibold hover:opacity-90 transition-opacity"
                 >
-                  <span>Selected Work</span>
+                  <span>Explore Projects</span>
                   <ArrowDownRight size={16} aria-hidden="true" />
-                </a>
+                </Link>
+
+                <Link
+                  to="/workbench"
+                  className="text-sm text-text-secondary hover:text-cool border-b border-hairline-strong pb-1 transition-colors"
+                >
+                  Open Workbench
+                </Link>
 
                 <button
                   type="button"
@@ -278,20 +275,20 @@ const Hero = ({ onReplayIntro }) => {
                   className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-text-muted hover:text-cool transition-colors"
                 >
                   <RotateCcw size={13} aria-hidden="true" />
-                  <span>Replay Intro</span>
+                  <span>Replay</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Floating Glass Cards (Desktop Asymmetric Depth + Mobile Grid) */}
+          {/* Floating Glass Portal Cards */}
           <div className="order-3 lg:contents grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 lg:pt-0">
-            {GLASS_CARDS.map((card) => {
+            {PORTAL_CARDS.map((card) => {
               const Icon = card.icon;
               return (
-                <a
+                <Link
                   key={card.id}
-                  href={card.href}
+                  to={card.to}
                   data-depth={card.depth}
                   style={{ animationDelay: card.delay }}
                   className={`hero-glass-card hero-glass-parallax lg:absolute ${card.pos} z-20 animate-float-slow group px-4 py-3 rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/[0.12] hover:border-cool/50 transition-colors flex items-center justify-between gap-4 min-w-[205px] shadow-xl`}
@@ -312,7 +309,7 @@ const Hero = ({ onReplayIntro }) => {
                     className="text-text-muted group-hover:text-text-primary transition-colors shrink-0"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               );
             })}
           </div>

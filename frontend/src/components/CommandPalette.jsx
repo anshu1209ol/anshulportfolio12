@@ -1,25 +1,28 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Command, Search, Sparkles, X } from 'lucide-react';
-import { WORKBENCH_SYSTEMS } from '../data/portfolioData';
+import { PROJECTS, WORKBENCH_SYSTEMS } from '../data/portfolioData';
 
-const NAV_COMMANDS = [
-  { id: 'go-work', label: 'Collectible Project Deck', href: '#work', group: 'Sections' },
-  { id: 'go-arch', label: 'Architecture Stage', href: '#architecture', group: 'Sections' },
-  { id: 'go-lab', label: 'Innovation Lab (3 Demos)', href: '#lab', group: 'Sections' },
-  { id: 'go-passport', label: 'Developer Passport & Timeline', href: '#profile', group: 'Sections' },
-  { id: 'go-creds', label: 'Certificates & Résumé', href: '#credentials', group: 'Sections' },
-  { id: 'go-contact', label: 'Contact & Services', href: '#contact', group: 'Sections' },
+const ROUTE_COMMANDS = [
+  { id: 'r-home', label: 'Home — Cinematic Gateway', to: '/', group: 'Routes' },
+  { id: 'r-projects', label: 'Projects — 3D Collectible Archive', to: '/projects', group: 'Routes' },
+  { id: 'r-workbench', label: 'Workbench — Architecture Explorer', to: '/workbench', group: 'Routes' },
+  { id: 'r-lab', label: 'Innovation Lab — Experiments & Demos', to: '/lab', group: 'Routes' },
+  { id: 'r-playground', label: 'Creative Playground — 3D, Sorting, Motion', to: '/playground', group: 'Routes' },
+  { id: 'r-about', label: 'About — Personal Journey & Passport', to: '/about', group: 'Routes' },
+  { id: 'r-credentials', label: 'Credentials — Certificates & Résumé', to: '/credentials', group: 'Routes' },
+  { id: 'r-contact', label: 'Contact — Enquiries & Services', to: '/contact', group: 'Routes' },
 ];
 
 const CommandPalette = ({
   isOpen,
   onClose,
-  onSelectSystem,
   onReplayIntro,
   blueprintOn,
   onToggleBlueprint,
 }) => {
   const [query, setQuery] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -31,13 +34,22 @@ const CommandPalette = ({
 
   if (!isOpen) return null;
 
-  const systemCommands = WORKBENCH_SYSTEMS.map((sys) => ({
-    id: `sys-${sys.id}`,
-    label: `Inspect Architecture: ${sys.title}`,
-    group: 'Architectures',
+  const projectCommands = PROJECTS.map((p) => ({
+    id: `proj-${p.slug}`,
+    label: `Project: ${p.title}`,
+    group: 'Projects',
     action: () => {
-      onSelectSystem(sys.id);
-      document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
+      navigate(`/projects/${p.slug}`);
+      onClose();
+    },
+  }));
+
+  const workbenchCommands = WORKBENCH_SYSTEMS.map((sys) => ({
+    id: `wb-${sys.id}`,
+    label: `Workbench Graph: ${sys.title}`,
+    group: 'Workbench',
+    action: () => {
+      navigate(`/workbench?project=${sys.id}`);
       onClose();
     },
   }));
@@ -49,7 +61,7 @@ const CommandPalette = ({
       group: 'Easter Eggs',
       action: () => {
         onClose();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        navigate('/');
         if (onReplayIntro) onReplayIntro();
       },
     },
@@ -65,14 +77,15 @@ const CommandPalette = ({
   ];
 
   const allItems = [
-    ...NAV_COMMANDS.map((c) => ({
-      ...c,
+    ...ROUTE_COMMANDS.map((r) => ({
+      ...r,
       action: () => {
-        document.querySelector(c.href)?.scrollIntoView({ behavior: 'smooth' });
+        navigate(r.to);
         onClose();
       },
     })),
-    ...systemCommands,
+    ...projectCommands,
+    ...workbenchCommands,
     ...easterEggs,
   ];
 
@@ -84,7 +97,7 @@ const CommandPalette = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Command palette"
+      aria-label="Universal command palette"
       className="fixed inset-0 z-50 bg-void/80 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
       onClick={onClose}
     >
@@ -99,7 +112,7 @@ const CommandPalette = ({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects, lab demos, passport, or commands..."
+            placeholder="Search routes, projects, workbench, lab, or commands..."
             className="w-full bg-transparent text-sm text-text-primary placeholder:text-text-muted focus:outline-none font-mono"
           />
           <button
@@ -149,7 +162,7 @@ const CommandPalette = ({
         <div className="px-4 py-2 border-t border-hairline bg-panel/60 flex items-center justify-between font-mono text-[11px] text-text-muted">
           <span className="inline-flex items-center gap-1.5">
             <Command size={12} aria-hidden="true" />
-            <span>Ansul.exe Discovery</span>
+            <span>Ansul.exe Universal Search</span>
           </span>
           <span>ESC to close</span>
         </div>

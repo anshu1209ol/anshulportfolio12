@@ -1,21 +1,33 @@
 import React, { useState, lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Navigation from './components/Navigation';
 import CommandPalette from './components/CommandPalette';
-import Hero from './components/Hero';
-import FeaturedWork from './components/FeaturedWork';
-import ArchitectureStage from './components/ArchitectureStage';
-import { PROFILE, WORKBENCH_SYSTEMS } from './data/portfolioData';
+import HomePage from './pages/HomePage';
+import { PROFILE } from './data/portfolioData';
 
-const InnovationLab = lazy(() => import('./components/InnovationLab'));
-const ProfileSection = lazy(() => import('./components/ProfileSection'));
-const CredentialsSection = lazy(() => import('./components/CredentialsSection'));
-const ServicesSection = lazy(() => import('./components/ServicesSection'));
-const Contact = lazy(() => import('./components/Contact'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const LabPage = lazy(() => import('./pages/LabPage'));
+const WorkbenchPage = lazy(() => import('./pages/WorkbenchPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const PlaygroundPage = lazy(() => import('./pages/PlaygroundPage'));
+const CredentialsPage = lazy(() => import('./pages/CredentialsPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 
-function App() {
-  const [selectedSystemId, setSelectedSystemId] = useState(WORKBENCH_SYSTEMS[0].id);
-  const [selectedServiceTopic, setSelectedServiceTopic] = useState('');
+const MotionDiv = motion.div;
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+};
+
+const AppShell = () => {
+  const location = useLocation();
   const [replayTrigger, setReplayTrigger] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [blueprintOn, setBlueprintOn] = useState(false);
@@ -38,10 +50,12 @@ function App() {
 
   return (
     <div
-      className={`min-h-screen bg-void text-text-primary selection:bg-cool selection:text-void ${
+      className={`min-h-screen bg-void text-text-primary selection:bg-cool selection:text-void flex flex-col ${
         blueprintOn ? 'blueprint-overlay' : ''
       }`}
     >
+      <ScrollToTop />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-cool focus:text-void focus:text-xs"
@@ -57,36 +71,52 @@ function App() {
       <CommandPalette
         isOpen={paletteOpen}
         onClose={() => setPaletteOpen(false)}
-        onSelectSystem={setSelectedSystemId}
         onReplayIntro={handleReplayIntro}
         blueprintOn={blueprintOn}
         onToggleBlueprint={() => setBlueprintOn((p) => !p)}
       />
 
-      <main id="main-content">
-        <Hero key={replayTrigger} onReplayIntro={handleReplayIntro} />
-        <FeaturedWork onInspectArchitecture={setSelectedSystemId} />
-        <ArchitectureStage
-          selectedSystemId={selectedSystemId}
-          onSelectSystem={setSelectedSystemId}
-        />
-        <Suspense
-          fallback={
-            <div className="max-w-6xl mx-auto px-5 py-12 text-xs text-text-muted">
-              Loading sections...
-            </div>
-          }
-        >
-          <InnovationLab />
-          <ProfileSection />
-          <CredentialsSection />
-          <ServicesSection onSelectService={setSelectedServiceTopic} />
-          <Contact selectedTopic={selectedServiceTopic} />
-        </Suspense>
+      <main id="main-content" className="flex-1">
+        <AnimatePresence mode="wait">
+          <MotionDiv
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+          >
+            <Suspense
+              fallback={
+                <div className="min-h-screen flex items-center justify-center font-mono text-xs text-text-muted">
+                  Loading view...
+                </div>
+              }
+            >
+              <Routes location={location}>
+                <Route
+                  path="/"
+                  element={<HomePage key={replayTrigger} onReplayIntro={handleReplayIntro} />}
+                />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/lab" element={<LabPage />} />
+                <Route path="/workbench" element={<WorkbenchPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/playground" element={<PlaygroundPage />} />
+                <Route path="/credentials" element={<CredentialsPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route
+                  path="*"
+                  element={<HomePage key={replayTrigger} onReplayIntro={handleReplayIntro} />}
+                />
+              </Routes>
+            </Suspense>
+          </MotionDiv>
+        </AnimatePresence>
       </main>
 
       <footer className="border-t border-hairline bg-obsidian">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-text-muted">
             © {new Date().getFullYear()} {PROFILE.name} — {PROFILE.brand}
           </div>
@@ -121,6 +151,14 @@ function App() {
         </div>
       </footer>
     </div>
+  );
+};
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
 
