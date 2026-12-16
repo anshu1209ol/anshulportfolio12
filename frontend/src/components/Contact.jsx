@@ -1,164 +1,281 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send, MapPin, Mail, Phone } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import { isApiConfigured, submitContactForm } from '../lib/api';
 
-const Contact = () => {
+const ENQUIRY_TYPES = ['Career / Role', 'Freelance Project', 'General Enquiry'];
+
+const Contact = ({ selectedTopic = '' }) => {
+  const [enquiryType, setEnquiryType] = useState(ENQUIRY_TYPES[0]);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    message: '',
+    website: '', // Honeypot field
   });
   const [status, setStatus] = useState({ type: '', msg: '' });
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (selectedTopic) {
+      setEnquiryType('Freelance Project');
+      setFormData((prev) => ({
+        ...prev,
+        message: prev.message
+          ? prev.message
+          : `Interested in discussing: ${selectedTopic}.\n\nProject details: `,
+      }));
+    }
+  }, [selectedTopic]);
+
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const validateClient = () => {
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanMessage = formData.message.trim();
+
+    if (cleanName.length < 2 || cleanName.length > 100) {
+      return 'Name must be between 2 and 100 characters.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      return 'Please enter a valid email address.';
+    }
+    if (cleanMessage.length < 10 || cleanMessage.length > 3000) {
+      return 'Message must be between 10 and 3000 characters.';
+    }
+    return null;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setStatus({ type: '', msg: '' });
 
-    try {
-      // Assuming Fastify backend will run on port 5000
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-      const response = await fetch(`${apiBase}/api/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+    const validationError = validateClient();
+    if (validationError) {
+      setStatus({ type: 'error', msg: validationError });
+      return;
+    }
 
-      if (response.ok) {
-        setStatus({ type: 'success', msg: 'Message sent successfully!' });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        setStatus({ type: 'error', msg: 'Failed to send message. Please try again.' });
-      }
-    } catch (error) {
-      console.error('Submission error:', error);
-      setStatus({ type: 'error', msg: 'Network error. Is the backend running?' });
+    if (!isApiConfigured) {
+      setStatus({
+        type: 'error',
+        msg: `Backend API URL is not configured in this environment. Please email directly at ${PROFILE.email}.`,
+      });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const payload = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: `[${enquiryType}] ${formData.message.trim()}`,
+        website: formData.website,
+      };
+      const result = await submitContactForm(payload);
+      setStatus({
+        type: 'success',
+        msg: result.message || 'Message saved successfully!',
+      });
+      setFormData({ name: '', email: '', message: '', website: '' });
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        msg: err.message || 'Unable to send message right now. Please try again later.',
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-accent opacity-10 rounded-full blur-[128px]"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-outfit font-bold mb-4"
-          >
-            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-accent to-secondary-accent">Touch</span>
-          </motion.h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-primary-accent to-secondary-accent mx-auto rounded-full"></div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          
-          {/* Contact Info */}
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-8"
-          >
+    <section id="contact" className="bg-paper">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Left: Direct Channels */}
+          <div className="lg:col-span-5 space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-4">Let's talk about everything!</h3>
-              <p className="text-gray-400 font-light">
-                Feel free to reach out to me for any questions, collaboration opportunities, or just to say hi. 
-                I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
+              <p className="font-mono text-xs uppercase tracking-widest text-vermilion mb-2">
+                06 // Dispatch &amp; Contact
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink mb-4">
+                Get in Touch
+              </h2>
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                {PROFILE.availability} Send a structured enquiry here or reach out directly via
+                email.
               </p>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-secondary-accent/10 text-secondary-accent border border-secondary-accent/20">
-                  <Mail size={24} />
-                </div>
+            <div className="border-t border-rule pt-6 space-y-4 text-sm">
+              <div className="flex items-start gap-3">
+                <Mail size={18} className="text-cobalt mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-gray-400 text-sm font-medium">Email</p>
-                  <p className="text-white">anshulsikarwar84@gmail.com</p>
+                  <div className="font-mono text-xs uppercase text-ink-muted">Email</div>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="text-ink font-medium hover:text-cobalt underline underline-offset-4"
+                  >
+                    {PROFILE.email}
+                  </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 flex items-center justify-center rounded-2xl bg-primary-accent/10 text-primary-accent border border-primary-accent/20">
-                  <MapPin size={24} />
-                </div>
+              <div className="flex items-start gap-3">
+                <MapPin size={18} className="text-vermilion mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-gray-400 text-sm font-medium">Location</p>
-                  <p className="text-white">Gwalior, Madhya Pradesh</p>
+                  <div className="font-mono text-xs uppercase text-ink-muted">Location</div>
+                  <div className="text-ink font-medium">{PROFILE.location}</div>
                 </div>
               </div>
-
             </div>
-          </motion.div>
 
-          {/* Contact Form */}
-          <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="glass p-8 rounded-3xl border border-glass-border relative overflow-hidden"
-          >
-            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-gray-300">Name</label>
+            <div className="border-t border-rule pt-6 flex flex-wrap gap-3">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-rule bg-elevated hover:border-ink font-mono text-xs text-ink transition-colors"
+              >
+                <Github size={14} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-rule bg-elevated hover:border-ink font-mono text-xs text-ink transition-colors"
+              >
+                <Linkedin size={14} aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Validated Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="border border-rule bg-elevated p-6 sm:p-8 space-y-5"
+            >
+              {/* Enquiry Type Selector */}
+              <div>
+                <span className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-2">
+                  Enquiry Context
+                </span>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Enquiry type">
+                  {ENQUIRY_TYPES.map((type) => {
+                    const active = enquiryType === type;
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setEnquiryType(type)}
+                        aria-pressed={active}
+                        className={`px-3 py-1.5 font-mono text-xs border transition-colors ${
+                          active
+                            ? 'bg-ink text-paper border-ink'
+                            : 'bg-paper text-ink-secondary border-rule hover:border-ink'
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Honeypot field hidden from human users */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-1.5"
+                  >
+                    Name
+                  </label>
                   <input
+                    id="contact-name"
                     type="text"
-                    id="name"
                     name="name"
                     required
+                    minLength={2}
+                    maxLength={100}
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl focus:outline-none focus:border-primary-accent focus:ring-1 focus:ring-primary-accent transition-all text-white"
-                    placeholder="John Doe"
+                    placeholder="Your name"
+                    className="w-full px-3.5 py-2.5 bg-paper border border-rule text-ink text-sm focus:border-cobalt focus:outline-none"
                   />
                 </div>
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-gray-300">Email</label>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-1.5"
+                  >
+                    Email
+                  </label>
                   <input
+                    id="contact-email"
                     type="email"
-                    id="email"
                     name="email"
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl focus:outline-none focus:border-primary-accent focus:ring-1 focus:ring-primary-accent transition-all text-white"
-                    placeholder="anshulsikarwar84@gmail.com"
+                    placeholder="you@example.com"
+                    className="w-full px-3.5 py-2.5 bg-paper border border-rule text-ink text-sm focus:border-cobalt focus:outline-none"
                   />
                 </div>
               </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-medium text-gray-300">Message</label>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-1.5"
+                >
+                  Message
+                </label>
                 <textarea
-                  id="message"
+                  id="contact-message"
                   name="message"
                   required
-                  rows="4"
+                  minLength={10}
+                  maxLength={3000}
+                  rows={5}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl focus:outline-none focus:border-primary-accent focus:ring-1 focus:ring-primary-accent transition-all resize-none text-white"
-                  placeholder="How can I help you?"
-                ></textarea>
+                  placeholder="Share role details, project scope, timeline, or questions..."
+                  className="w-full px-3.5 py-2.5 bg-paper border border-rule text-ink text-sm focus:border-cobalt focus:outline-none resize-y"
+                />
               </div>
 
               {status.msg && (
-                <div className={`p-4 rounded-xl text-sm ${status.type === 'success' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`p-3.5 border font-mono text-xs ${
+                    status.type === 'success'
+                      ? 'border-olive bg-olive/10 text-olive'
+                      : 'border-vermilion bg-vermilion/10 text-vermilion'
+                  }`}
+                >
                   {status.msg}
                 </div>
               )}
@@ -166,17 +283,13 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-gradient-to-r from-secondary-accent to-primary-accent text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-paper hover:bg-cobalt font-mono text-xs sm:text-sm font-medium transition-colors disabled:opacity-50"
               >
-                {loading ? 'Sending...' : (
-                  <>
-                    Send Message <Send size={18} />
-                  </>
-                )}
+                <span>{loading ? 'Sending...' : 'Send Message'}</span>
+                <Send size={15} aria-hidden="true" />
               </button>
             </form>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>
