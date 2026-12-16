@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Github, ChevronDown, ChevronUp } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 
-const STATUS_FILTERS = ['All', 'Completed', 'Experiment'];
+const STATUS_FILTERS = ['All', 'Completed', 'Research / Demo', 'Prototype / Demo', 'Verification Pending'];
 
 const Projects = () => {
   const [filter, setFilter] = useState('All');
@@ -76,15 +76,17 @@ const Projects = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-rule bg-paper text-ink hover:border-ink font-mono text-xs transition-colors"
-                    >
-                      <Github size={14} aria-hidden="true" />
-                      <span>Repository</span>
-                    </a>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 border border-rule bg-paper text-ink hover:border-ink font-mono text-xs transition-colors"
+                      >
+                        <Github size={14} aria-hidden="true" />
+                        <span>Repository</span>
+                      </a>
+                    )}
                     {project.live && (
                       <a
                         href={project.live}

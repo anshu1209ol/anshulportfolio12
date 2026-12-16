@@ -31,102 +31,102 @@ export const WORKBENCH_SYSTEMS = [
   {
     id: 'agrolink-ai',
     title: 'AgroLink AI',
-    status: 'Full-Stack + ML',
+    status: 'Full-Stack + AI Demo',
     summary:
-      'Direct farmer-to-consumer agriculture platform combining a React/TypeScript web app, Express + MongoDB/Firebase backend, and a Python XGBoost price prediction engine.',
+      'Multi-tier farmer-to-consumer platform with React/TypeScript web dashboard, Expo mobile app, Node/Express + Supabase/Firebase backend, and a Python Flask price-suggestion service.',
     repo: 'https://github.com/anshu1209ol/AgroLink',
     liveProbeEnabled: false,
     nodes: [
       {
         step: '01',
         layer: 'Web & Mobile Clients',
-        module: 'React 19 + TypeScript + Tailwind',
+        module: 'React 19 + TypeScript + Expo',
         detail:
-          'Responsive dashboards for farmers and buyers with multilingual accessibility (i18next), direct produce listings, and peer-to-peer equipment rental flows.',
-        artifacts: ['web-app/src/', 'mobile-app/', 'i18next localization'],
+          'Vite + React + TypeScript admin/retailer dashboard (`web-app`) paired with a React Native Expo client (`mobile-app`) for farmers and buyers.',
+        artifacts: ['web-app/src/', 'mobile-app/App.js', 'supabase.ts'],
         tradeoff:
-          'Adopted TypeScript in the web client to keep marketplace, verification, and rental payload shapes consistent across views.',
+          'Adopted TypeScript in the web dashboard to keep marketplace, farmer verification, and rental payload shapes consistent.',
       },
       {
         step: '02',
         layer: 'Core Backend & Auth',
-        module: 'Node.js + Express 5 + JWT',
+        module: 'Node.js + Express 5 + Supabase',
         detail:
-          'Handles farmer verification, role-based access with JWT and bcrypt, file uploads via Multer, and marketplace order/rental workflows.',
-        artifacts: ['backend/server.js', 'jsonwebtoken', 'multer'],
+          'Handles farmer verification (`/api/farmers/verify`), AI engine proxying (`/api/ai/price-suggest`), and order notification endpoints.',
+        artifacts: ['backend/server.js', '@supabase/supabase-js', 'firebase-admin'],
         tradeoff:
-          'Separated transactional marketplace APIs in Node/Express from ML inference so each service can scale and deploy independently.',
+          'Uses Supabase PostgreSQL as the active datastore with Firebase Admin fallback; `mongoose`/`sqlite3` in package.json are inactive dependencies.',
       },
       {
         step: '03',
-        layer: 'AI Price Prediction',
-        module: 'Python + Flask + XGBoost',
+        layer: 'Price Suggestion Service',
+        module: 'Python + Flask',
         detail:
-          'Dedicated AI engine predicting agricultural produce prices from seasonal trends and market demand data using Scikit-learn and XGBoost.',
-        artifacts: ['ai-engine/app.py', 'ai-engine/models/', 'farmer_products_500.csv'],
+          'Dedicated Flask microservice (`/api/ai/price-suggestion`, `/api/ai/recommendations`) serving regional produce rate estimates and crop/buyer recommendations.',
+        artifacts: ['ai-engine/app.py', 'ai-engine/requirements.txt', 'farmer_products_500.csv'],
         tradeoff:
-          'Exposed the ML pipeline over a lightweight Flask REST service rather than running Python subprocesses inside Node.',
+          'Currently runs deterministic/mock market-rate estimation in `app.py` while `training/` holds ML training dependencies.',
       },
       {
         step: '04',
-        layer: 'Data & Cloud Sync',
-        module: 'MongoDB + Firebase Firestore',
+        layer: 'Database & Cloud Rules',
+        module: 'Supabase Postgres + Firestore',
         detail:
-          'Persists core marketplace and user records in MongoDB/Mongoose while leveraging Firebase services for real-time sync and verification.',
-        artifacts: ['mongoose models', 'firebase.json', 'firestore.rules'],
+          'Defines SQL schema (`supabase_schema.sql`) and Firestore/Storage rules (`firestore.rules`, `storage.rules`) for farmer profiles and listings.',
+        artifacts: ['supabase_schema.sql', 'firestore.rules', 'firebase.json'],
         tradeoff:
-          'Balanced MongoDB document flexibility for product catalogs with Firebase real-time capabilities.',
+          'Separated transactional SQL tables in Supabase from Firebase mobile/cloud rules.',
       },
     ],
   },
   {
     id: 'floodguard-ai',
     title: 'FloodGuard AI',
-    status: 'ML + Disaster Tech',
+    status: 'Research / Demo',
     summary:
-      'AI-powered flood prediction and disaster alert platform analyzing 20 environmental and rainfall factors via an ensemble model with spatial map visualization.',
+      'ML-based flood risk prediction prototype analyzing 20 environmental and rainfall factors via a FastAPI + Scikit-learn/XGBoost backend, React/Leaflet dashboards, and Expo mobile client.',
     repo: 'https://github.com/anshu1209ol/FloodGuardAi',
     liveProbeEnabled: false,
     nodes: [
       {
         step: '01',
         layer: 'Monitoring Dashboard',
-        module: 'React + Leaflet + Chart.js',
+        module: 'React + Leaflet + Chart.js + Three.js',
         detail:
-          'Real-time risk monitoring interface featuring interactive Leaflet spatial flood-impact maps, probability gauges, and multilingual UI support.',
-        artifacts: ['frontend/src/', 'react-leaflet', 'chart.js'],
+          'Interactive monitoring UI featuring Leaflet spatial maps, Chart.js risk gauges, i18next localization, and a Three.js spatial view (`3d_website/`).',
+        artifacts: ['frontend/src/', 'react-leaflet', '3d_website/'],
         tradeoff:
-          'Paired 2D Leaflet geographic mapping with optional Three.js spatial views to keep primary risk dashboards fast on ordinary browsers.',
+          'Kept primary prediction controls in a 2D React/Leaflet dashboard while isolating Three.js spatial views.',
       },
       {
         step: '02',
         layer: 'Prediction API',
         module: 'Python + FastAPI + Pydantic',
         detail:
-          'Validates 20 environmental and rainfall parameters using Pydantic schemas and serves sub-second flood probability predictions.',
-        artifacts: ['backend/main.py', 'Pydantic schemas', 'BackgroundTasks'],
+          'Validates 20 environmental parameters (`FloodFeatures` Pydantic schema) on `/predict` and runs optional `X-API-Key` header verification.',
+        artifacts: ['backend/main.py', 'FloodFeatures schema', 'BackgroundTasks'],
         tradeoff:
-          'Chose FastAPI for automatic request validation and async background task support when triggering high-risk alerts.',
+          'Chose FastAPI for strict schema validation and async background tasks without blocking HTTP responses.',
       },
       {
         step: '03',
-        layer: 'Ensemble ML Model',
-        module: 'Scikit-learn + XGBoost + Pandas',
+        layer: 'Ensemble ML Pipeline',
+        module: 'Scikit-learn + XGBoost + Joblib',
         detail:
-          'Trained ensemble model (Random Forest + XGBoost) evaluating monsoon intensity, topography, drainage, and 17 additional risk factors.',
-        artifacts: ['backend/models/', 'images/feature_importance.png'],
+          'Loads `flood_model.pkl` and `scaler.pkl` on startup to compute flood probability and categorize severity into Low (<0.4), Moderate (0.4–0.7), and High (>0.7).',
+        artifacts: ['models/flood_model.pkl', 'models/scaler.pkl', 'images/feature_importance.png'],
         tradeoff:
-          'Used tree-based ensemble models for interpretable feature importance rankings over opaque deep-learning baselines.',
+          'Uses a pre-trained pickled ensemble + scaler rather than live satellite/weather feeds in this demonstration build.',
       },
       {
         step: '04',
-        layer: 'Automated Alerting',
-        module: 'Async Disaster Notifications',
+        layer: 'Alert Dispatch Stub',
+        module: 'FastAPI BackgroundTasks',
         detail:
-          'Automatically dispatches high-risk disaster notifications via background tasks when predicted flood probability crosses critical thresholds.',
-        artifacts: ['alert_dashboard.html', 'mobile_app/'],
+          'Triggers `send_email_alert()` asynchronously when severity reaches High; currently logs simulated email alerts unless SMTP credentials are configured.',
+        artifacts: ['send_email_alert()', 'alert_dashboard.html', 'mobile_app/'],
         tradeoff:
-          'Offloaded alert dispatch to FastAPI BackgroundTasks so prediction API responses never block on notification delivery.',
+          'Demonstrates async alert triggering cleanly without hardcoding live SMTP credentials.',
       },
     ],
   },
@@ -186,65 +186,65 @@ export const WORKBENCH_SYSTEMS = [
 export const PROJECTS = [
   {
     id: 'agrolink-ai',
-    title: 'AgroLink AI — Full Stack AI Agriculture Platform',
-    status: 'Completed',
+    title: 'AgroLink AI — Multi-Tier Agriculture Platform',
+    status: 'Prototype / Demo',
     year: '2025',
     tagline:
-      'Direct farmer-to-consumer marketplace with AI price prediction, farmer verification, equipment rental, and multilingual dashboards.',
+      'Farmer-to-consumer platform with React + TypeScript web dashboard, Expo mobile app, Express + Supabase/Firebase backend, and Flask price-suggestion service.',
     problem:
-      'Small-scale farmers lose margin to supply-chain intermediaries and lack transparent, localized price forecasting and equipment access.',
+      'Small-scale farmers lose margin to supply-chain intermediaries and lack transparent price guidance and shared equipment access.',
     objective:
-      'Build a unified full-stack platform connecting farmers directly with consumers while integrating AI-driven price estimates and peer-to-peer equipment rentals.',
+      'Connect farmers directly with buyers and retailers while integrating verification workflows and price-suggestion endpoints.',
     contribution:
-      'Built the React + TypeScript web interface, Node.js/Express REST workflows with JWT authentication, MongoDB/Firebase data integration, and the Python/XGBoost price prediction service.',
+      'Built the React + TypeScript web dashboard, React Native Expo app, Express API with Supabase PostgreSQL & Firebase Admin integration, and the Python Flask price service.',
     architecture:
-      'Multi-service architecture: React + TypeScript web client (`web-app`), Express + MongoDB + Firebase Admin API (`backend`), and Python Flask + Scikit-learn/XGBoost inference engine (`ai-engine`).',
+      'Monorepo with `web-app` (React + TypeScript), `mobile-app` (Expo), `backend` (Node/Express + Supabase + Firebase Admin), and `ai-engine` (Python Flask).',
     challenges:
-      'Coordinating authentication, verification state, and multilingual content cleanly across marketplace listings, equipment rentals, and ML prediction endpoints.',
-    tech: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Tailwind CSS'],
+      'Coordinating relational Supabase schemas (`profiles`, listings) alongside Firebase cloud configuration and a separate Python microservice.',
+    tech: ['React.js', 'TypeScript', 'React Native (Expo)', 'Node.js', 'Express.js', 'Supabase', 'Firebase', 'Python (Flask)'],
     github: 'https://github.com/anshu1209ol/AgroLink',
     live: null,
   },
   {
     id: 'floodguard-ai',
-    title: 'FloodGuard AI — AI-Powered Flood Prediction System',
-    status: 'Completed',
+    title: 'FloodGuard AI — Flood Risk Prediction System',
+    status: 'Research / Demo',
     year: '2025',
     tagline:
-      'Ensemble ML flood risk system analyzing 20 environmental and rainfall factors with map-based spatial visualization and automated alerts.',
+      'Research/demonstration flood prediction system analyzing 20 environmental factors via FastAPI + Scikit-learn/XGBoost with Leaflet spatial maps and alert stubs.',
     problem:
-      'Regional flood monitoring often lacks accessible real-time risk probability tools that combine multi-factor rainfall data with spatial impact maps.',
+      'Regional flood monitoring requires accessible risk probability estimation tools that combine multi-factor inputs with spatial map visualization.',
     objective:
-      'Develop an ensemble ML prediction API and monitoring dashboard capable of evaluating 20 environmental factors and triggering automated high-risk alerts.',
+      'Build a 20-feature ensemble ML prediction API and interactive React/Leaflet monitoring dashboard with async high-risk alert triggering.',
     contribution:
-      'Developed the Python FastAPI prediction service using Scikit-learn and XGBoost, built React monitoring dashboards with Leaflet map visualizations, and wired automated risk alerting.',
+      'Implemented the FastAPI prediction service (`flood_model.pkl` + `scaler.pkl`), Pydantic 20-feature validation, React + Leaflet + Chart.js dashboard, and Expo mobile prototype.',
     architecture:
-      'React + Vite frontend (Leaflet maps, Chart.js gauges) backed by a containerized Python FastAPI service running a Random Forest + XGBoost ensemble model.',
+      'React + Vite frontend (Leaflet, Chart.js, Three.js) communicating with a Python FastAPI backend (`backend/main.py`) and BackgroundTasks email alert stub.',
     challenges:
-      'Handling 20-feature environmental input validation cleanly while keeping high-risk notification tasks non-blocking during prediction requests.',
-    tech: ['React.js', 'Python', 'FastAPI', 'Scikit-learn', 'XGBoost', 'Pandas', 'Tailwind CSS'],
+      'Validating 20 environmental inputs cleanly and keeping high-risk alert dispatch asynchronous via FastAPI BackgroundTasks.',
+    tech: ['React.js', 'Python', 'FastAPI', 'Scikit-learn', 'XGBoost', 'Leaflet', 'Three.js'],
     github: 'https://github.com/anshu1209ol/FloodGuardAi',
     live: null,
   },
   {
     id: 'taskflow-ai',
-    title: 'TaskFlow AI — Cloud-Based Smart To-Do List',
-    status: 'Completed',
+    title: 'TaskFlow — Cloud-Based Task Manager',
+    status: 'Verification Pending',
     year: '2025',
     tagline:
-      'Cloud-synced task management application with Firebase Firestore real-time persistence and multi-device authentication.',
+      'Cloud-synced task management application listed on résumé (public repository verification pending).',
     problem:
-      'Local-only task lists fail to stay synchronized across devices and lack structured user-scoped cloud persistence.',
+      'Local-only task lists fail to stay synchronized across devices without user-scoped cloud persistence.',
     objective:
-      'Deliver a responsive, component-driven task manager with real-time cloud sync, authentication, and documented system architecture.',
+      'Provide a responsive React + Tailwind CSS task interface backed by Firebase Authentication and Cloud Firestore.',
     contribution:
-      'Designed and built the React + Tailwind CSS interface, implemented Firebase Authentication and Firestore real-time sync, and authored the formal system architecture and technical design report.',
+      'Listed on résumé as designed and built with React.js, Firebase Firestore, and Tailwind CSS alongside a system design report; public source repository is pending upload/verification.',
     architecture:
-      'Component-driven React.js SPA connected directly to Firebase Auth and Cloud Firestore for real-time multi-device state synchronization.',
+      'React.js SPA with Firebase Authentication and Cloud Firestore (source code verification pending).',
     challenges:
-      'Structuring Firestore security rules and real-time listeners so multi-device updates remain consistent without redundant re-renders.',
-    tech: ['React.js', 'Firebase', 'Firestore', 'Tailwind CSS'],
-    github: 'https://github.com/anshu1209ol',
+      'Public repository not yet published on GitHub (`anshu1209ol`), so implementation details are pending code verification.',
+    tech: ['React.js', 'Firebase', 'Tailwind CSS'],
+    github: null,
     live: null,
   },
   {
