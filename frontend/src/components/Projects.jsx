@@ -1,98 +1,165 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, Github, Folder } from 'lucide-react';
+import React, { useState } from 'react';
+import { ExternalLink, Github, ChevronDown, ChevronUp } from 'lucide-react';
+import { PROJECTS } from '../data/portfolioData';
+
+const STATUS_FILTERS = ['All', 'Completed', 'Experiment'];
 
 const Projects = () => {
-  const projects = [
-    {
-      title: 'EcoQuest',
-      desc: 'Developed a web platform focused on environmental awareness and sustainability initiatives. Designed a responsive UI to encourage users to participate in eco-friendly activities.',
-      tech: ['HTML', 'JavaScript', 'CSS'],
-      github: 'https://github.com/anshu1209ol/Ecoquest',
-      live: '#'
-    },
-    {
-      title: 'EcoQuest Pro',
-      desc: 'Built an improved version of EcoQuest using TypeScript for scalable development. Implemented structured frontend architecture and better project organization with modern tools.',
-      tech: ['TypeScript', 'Frontend Architecture'],
-      github: 'https://github.com/anshu1209ol/EcoquestPro',
-      live: '#'
-    },
-    {
-      title: 'Movie Prediction Model',
-      desc: 'Built a model-based project to analyze movie-related data and predict outcomes. Focused on data analysis, prediction logic, and implemented a frontend structure for results.',
-      tech: ['Python', 'Data Analysis', 'Prediction Logic'],
-      github: 'https://github.com/anshu1209ol/Moviepredictionmodel',
-      live: '#'
-    }
-  ];
+  const [filter, setFilter] = useState('All');
+  const [expandedId, setExpandedId] = useState(PROJECTS[0].id);
+
+  const visibleProjects =
+    filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.status === filter);
 
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="absolute top-1/3 right-0 w-72 h-72 bg-secondary-accent opacity-10 rounded-full blur-[120px] pointer-events-none"></div>
+    <section id="projects" className="border-b border-rule bg-paper">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-vermilion mb-2">
+              02 // Selected Case Studies
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink">
+              Projects &amp; Engineering Builds
+            </h2>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-outfit font-bold mb-4"
-          >
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary-accent to-primary-accent">Projects</span>
-          </motion.h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-secondary-accent to-primary-accent mx-auto rounded-full"></div>
-          <p className="mt-6 text-gray-400 max-w-2xl mx-auto">
-            A selection of my recent work. These projects showcase my expertise in building functional and scalable applications.
-          </p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by status">
+            {STATUS_FILTERS.map((status) => {
+              const active = filter === status;
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setFilter(status)}
+                  aria-pressed={active}
+                  className={`px-3.5 py-1.5 font-mono text-xs border transition-colors ${
+                    active
+                      ? 'bg-ink text-paper border-ink'
+                      : 'bg-elevated text-ink-secondary border-rule hover:border-ink hover:text-ink'
+                  }`}
+                >
+                  {status}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="glass p-8 rounded-[2rem] border border-glass-border shadow-2xl relative group flex flex-col h-full"
-            >
-              {/* Top Icons */}
-              <div className="flex justify-between items-start mb-8">
-                <div className="p-3 bg-primary-accent/10 text-primary-accent rounded-xl">
-                  <Folder size={28} className="stroke-[1.5]" />
-                </div>
-                <div className="flex gap-4">
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label={`View ${project.title} on GitHub`}>
-                    <Github size={20} />
-                  </a>
-                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label={`Visit ${project.title} live site`}>
-                    <ExternalLink size={20} />
-                  </a>
-                </div>
-              </div>
+        <div className="space-y-4">
+          {visibleProjects.map((project, index) => {
+            const isExpanded = expandedId === project.id;
+            return (
+              <article
+                key={project.id}
+                className="border border-rule bg-elevated transition-colors"
+              >
+                <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                      <span className="text-ink-muted">0{index + 1}</span>
+                      <span
+                        className={`px-2 py-0.5 border ${
+                          project.status === 'Completed'
+                            ? 'border-olive/40 text-olive bg-olive/5'
+                            : 'border-cobalt/40 text-cobalt bg-cobalt/5'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                      <span className="text-ink-muted">{project.year}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-display font-bold text-ink">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-ink-secondary">{project.tagline}</p>
+                  </div>
 
-              {/* Content */}
-              <div className="flex-grow">
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-primary-accent transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-gray-400 font-light leading-relaxed mb-6">
-                  {project.desc}
-                </p>
-              </div>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-rule bg-paper text-ink hover:border-ink font-mono text-xs transition-colors"
+                    >
+                      <Github size={14} aria-hidden="true" />
+                      <span>Repository</span>
+                    </a>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 border border-cobalt text-cobalt bg-paper hover:bg-cobalt hover:text-paper font-mono text-xs transition-colors"
+                      >
+                        <span>Live Site</span>
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(isExpanded ? null : project.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-ink text-paper hover:bg-cobalt font-mono text-xs transition-colors"
+                    >
+                      <span>{isExpanded ? 'Hide Spec' : 'Read Case Study'}</span>
+                      {isExpanded ? (
+                        <ChevronUp size={14} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={14} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
 
-              {/* Tech Stack Tags */}
-              <ul className="flex flex-wrap gap-2 mt-auto pt-6 border-t border-glass-border/50">
-                {project.tech.map((tech, i) => (
-                  <li key={i} className="text-xs font-medium text-secondary-accent/80 bg-secondary-accent/10 px-3 py-1 rounded-full">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                {/* Tech Stack Row */}
+                <div className="px-5 sm:px-6 pb-4 flex flex-wrap gap-2">
+                  {project.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-0.5 bg-surface border border-rule font-mono text-xs text-ink-secondary"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Expanded Case Study Details */}
+                {isExpanded && (
+                  <div className="border-t border-rule bg-paper/70 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div>
+                      <h4 className="font-mono text-[11px] uppercase tracking-wider text-vermilion mb-1.5">
+                        Problem &amp; Objective
+                      </h4>
+                      <p className="text-sm text-ink-secondary leading-relaxed mb-3">
+                        {project.problem}
+                      </p>
+                      <p className="text-sm text-ink leading-relaxed">{project.objective}</p>
+                    </div>
+                    <div>
+                      <h4 className="font-mono text-[11px] uppercase tracking-wider text-cobalt mb-1.5">
+                        Contribution &amp; Architecture
+                      </h4>
+                      <p className="text-sm text-ink-secondary leading-relaxed mb-3">
+                        {project.contribution}
+                      </p>
+                      <p className="text-sm text-ink-secondary leading-relaxed">
+                        {project.architecture}
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1.5">
+                        Engineering Challenges
+                      </h4>
+                      <p className="text-sm text-ink-secondary leading-relaxed">
+                        {project.challenges}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
