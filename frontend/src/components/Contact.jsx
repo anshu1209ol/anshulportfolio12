@@ -92,16 +92,21 @@ const Contact = ({ selectedTopic = '' }) => {
   };
 
   return (
-    <section id="contact" className="bg-void py-20 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section id="contact" className="relative bg-void py-24 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-signal-amber/10 rounded-full blur-[120px] pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-signal-amber mb-2">
-                06 // Dispatch Terminal
+                06 // Closing Dispatch
               </p>
-              <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary mb-4">
-                Get in Touch
+              <h2 className="text-4xl sm:text-6xl font-display font-extrabold text-text-primary leading-[0.96] mb-4">
+                LET&apos;S <span className="text-signal-amber">BUILD.</span>
               </h2>
               <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
                 {PROFILE.availability} Send a structured enquiry here or reach out directly via
@@ -111,12 +116,12 @@ const Contact = ({ selectedTopic = '' }) => {
 
             <div className="border-t border-hairline pt-6 space-y-4 text-sm">
               <div className="flex items-start gap-3">
-                <Mail size={18} className="text-signal-cyan mt-0.5 shrink-0" aria-hidden="true" />
+                <Mail size={18} className="text-signal-amber mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
                   <div className="font-mono text-xs uppercase text-text-muted">Email</div>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-text-primary font-medium hover:text-signal-cyan underline underline-offset-4"
+                    className="text-text-primary font-medium hover:text-signal-amber underline underline-offset-4"
                   >
                     {PROFILE.email}
                   </a>
@@ -137,7 +142,7 @@ const Contact = ({ selectedTopic = '' }) => {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-panel hover:border-signal-cyan font-mono text-xs text-text-primary transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-obsidian hover:border-signal-amber font-mono text-xs text-text-primary transition-colors"
               >
                 <Github size={14} aria-hidden="true" />
                 <span>GitHub</span>
@@ -146,7 +151,7 @@ const Contact = ({ selectedTopic = '' }) => {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-panel hover:border-signal-cyan font-mono text-xs text-text-primary transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-obsidian hover:border-signal-amber font-mono text-xs text-text-primary transition-colors"
               >
                 <Linkedin size={14} aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -175,7 +180,7 @@ const Contact = ({ selectedTopic = '' }) => {
                         aria-pressed={active}
                         className={`px-3 py-1.5 font-mono text-xs border transition-colors ${
                           active
-                            ? 'bg-signal-cyan text-void border-signal-cyan font-semibold'
+                            ? 'bg-signal-amber text-void border-signal-amber font-semibold'
                             : 'bg-panel text-text-secondary border-hairline hover:border-hairline-strong'
                         }`}
                       >
@@ -217,7 +222,7 @@ const Contact = ({ selectedTopic = '' }) => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-cyan focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-amber focus:outline-none"
                   />
                 </div>
 
@@ -236,7 +241,7 @@ const Contact = ({ selectedTopic = '' }) => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-cyan focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-amber focus:outline-none"
                   />
                 </div>
               </div>
@@ -258,7 +263,7 @@ const Contact = ({ selectedTopic = '' }) => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Share role details, project scope, timeline, or questions..."
-                  className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-cyan focus:outline-none resize-y"
+                  className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-amber focus:outline-none resize-y"
                 />
               </div>
 
@@ -279,7 +284,7 @@ const Contact = ({ selectedTopic = '' }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-signal-amber text-void hover:bg-signal-cyan font-mono text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-signal-amber text-void hover:bg-text-primary font-mono text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
               >
                 <span>{loading ? 'Sending...' : 'Send Message'}</span>
                 <Send size={15} aria-hidden="true" />

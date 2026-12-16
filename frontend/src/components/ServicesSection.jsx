@@ -11,48 +11,47 @@ const ServicesSection = ({ onSelectService }) => {
   };
 
   return (
-    <section id="services" className="border-b border-hairline bg-obsidian py-20 sm:py-24">
+    <section id="services" className="border-b border-hairline bg-obsidian py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-signal-cyan mb-2">
+            <p className="font-mono text-xs uppercase tracking-widest text-signal-amber mb-2">
               05 // Collaboration &amp; Capabilities
             </p>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-text-primary">
-              Engineering Services
+            <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary">
+              Ways We Can Work Together
             </h2>
           </div>
           <p className="text-sm sm:text-base text-text-secondary max-w-md">
-            Available for internships, full-stack engineering roles, and scoped freelance builds.
+            Open to software engineering internships, full-stack roles, and scoped freelance builds.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="border-t border-hairline divide-y divide-hairline">
           {SERVICES.map((service, idx) => (
             <div
               key={service.id}
-              className="border border-hairline bg-panel/70 p-6 flex flex-col justify-between gap-5 hover:border-hairline-strong transition-colors"
+              className="py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center group"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-text-muted mb-3">
-                  <span>0{idx + 1}</span>
-                  <span className="text-signal-amber">{service.scope}</span>
-                </div>
-                <h3 className="text-xl font-display font-bold text-text-primary mb-2">
+              <div className="lg:col-span-1 font-mono text-xs text-signal-amber">
+                0{idx + 1}
+              </div>
+              <div className="lg:col-span-4">
+                <h3 className="text-xl sm:text-2xl font-display font-bold text-text-primary group-hover:text-signal-amber transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-                  {service.description}
-                </p>
+                <div className="font-mono text-xs text-text-muted mt-1">{service.scope}</div>
               </div>
-
-              <div className="pt-3 border-t border-hairline">
+              <p className="lg:col-span-5 text-sm text-text-secondary leading-relaxed">
+                {service.description}
+              </p>
+              <div className="lg:col-span-2 lg:text-right">
                 <button
                   type="button"
                   onClick={() => handleSelect(service.title)}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-signal-cyan hover:text-signal-amber transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 border border-hairline bg-void text-text-primary hover:border-signal-amber hover:text-signal-amber font-mono text-xs transition-colors"
                 >
-                  <span>Discuss This Scope</span>
+                  <span>Enquire</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </button>
               </div>
