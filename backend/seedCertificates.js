@@ -47,7 +47,11 @@ const certificatesData = [
 
 const seedDB = async () => {
   try {
-    const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/portfolio';
+    const mongoUri = process.env.MONGO_URI;
+    if (!mongoUri) {
+      console.error('Error: MONGO_URI environment variable is required to run seedCertificates.');
+      process.exit(1);
+    }
     await mongoose.connect(mongoUri);
     console.log('Connected to MongoDB');
 
