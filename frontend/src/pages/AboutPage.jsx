@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import profilePic from '../assets/Anshul.png';
+import IdentityCard from '../components/IdentityCard';
 import ProfileSection from '../components/ProfileSection';
 import { ABOUT_STORY } from '../data/portfolioData';
 import { useRouteMeta } from '../lib/useRouteMeta';
@@ -50,8 +51,18 @@ const AboutPage = () => {
                 <span>Certificates &amp; Résumé</span>
                 <ArrowRight size={15} />
               </Link>
+              <Link to="/recruiter" className="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary">
+                <span>Recruiter Quick View</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-hairline bg-obsidian py-16">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <IdentityCard />
         </div>
       </section>
 
