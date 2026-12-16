@@ -9,10 +9,10 @@ const Hero = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Editorial Thesis */}
-          <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
               <span className="px-2 py-0.5 border border-rule bg-elevated text-ink">
-                00 // EXECUTION MONOGRAPH
+                00 // {PROFILE.role}
               </span>
               <span>{PROFILE.location}</span>
             </div>
@@ -91,7 +91,7 @@ const Hero = () => {
                 <div className="flex justify-between gap-4">
                   <span className="text-ink-muted uppercase">Education</span>
                   <span className="text-ink font-medium text-right">
-                    B.Tech IT · Amity Univ. MP
+                    B.Tech IT · Amity Univ. Gwalior (2024–2028)
                   </span>
                 </div>
                 <div className="flex justify-between gap-4 items-center">

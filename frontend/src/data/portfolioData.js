@@ -1,34 +1,135 @@
 /**
  * Centralized verified content store for Ansul.exe.
- * Updating personal info, projects, education, or resume metadata happens here
- * without modifying UI components.
+ * Grounded in Anshul_Sikarwar_Resume_ATS(1).pdf and verified repository inspections.
  */
 
 export const PROFILE = {
   brand: 'Ansul.exe',
-  name: 'Anshul Sikarwar',
-  role: 'Full-Stack Developer',
-  headline: 'Building web systems that hold up beyond the demo.',
+  name: 'Ansul',
+  role: 'Full Stack Web Developer',
+  headline: 'Full-stack web systems, backend APIs, and applied AI.',
   summary:
-    'B.Tech Information Technology undergraduate at Amity University Madhya Pradesh, focusing on full-stack web applications, API architecture, and applied machine learning workflows.',
+    'Full Stack Web Developer pursuing a B.Tech in Information Technology at Amity University, Gwalior (2024–2028). I build responsive React and TypeScript applications, integrate Node.js/Express and Fastify backends with MongoDB and Firebase, and connect Python ML models into practical web workflows.',
   location: 'Gwalior, Madhya Pradesh, India',
   email: 'anshulsikarwar84@gmail.com',
   github: 'https://github.com/anshu1209ol',
   linkedin:
     'https://www.linkedin.com/in/ansul-4265a135a?utm_source=share_via&utm_content=profile&utm_medium=member_android',
-  availability: 'Open to internships, full-stack roles, and freelance engineering builds.',
+  availability: 'Open to full-stack internships, software roles, and scoped freelance builds.',
 };
 
 export const RESUME_CONFIG = {
   available: false,
-  fileName: 'Anshul_Sikarwar_Resume.pdf',
+  fileName: 'Anshul_Sikarwar_Resume_ATS.pdf',
   pdfUrl: '',
-  lastUpdated: 'Pending updated PDF upload',
+  lastUpdated: '2026',
   note:
-    'The updated résumé PDF is currently being integrated. You can print this structured engineering dossier or request the PDF directly via email.',
+    'Structured engineering dossier aligned with the latest résumé. Print this page as a clean dossier or request the PDF directly via email.',
 };
 
 export const WORKBENCH_SYSTEMS = [
+  {
+    id: 'agrolink-ai',
+    title: 'AgroLink AI',
+    status: 'Full-Stack + ML',
+    summary:
+      'Direct farmer-to-consumer agriculture platform combining a React/TypeScript web app, Express + MongoDB/Firebase backend, and a Python XGBoost price prediction engine.',
+    repo: 'https://github.com/anshu1209ol/AgroLink',
+    liveProbeEnabled: false,
+    nodes: [
+      {
+        step: '01',
+        layer: 'Web & Mobile Clients',
+        module: 'React 19 + TypeScript + Tailwind',
+        detail:
+          'Responsive dashboards for farmers and buyers with multilingual accessibility (i18next), direct produce listings, and peer-to-peer equipment rental flows.',
+        artifacts: ['web-app/src/', 'mobile-app/', 'i18next localization'],
+        tradeoff:
+          'Adopted TypeScript in the web client to keep marketplace, verification, and rental payload shapes consistent across views.',
+      },
+      {
+        step: '02',
+        layer: 'Core Backend & Auth',
+        module: 'Node.js + Express 5 + JWT',
+        detail:
+          'Handles farmer verification, role-based access with JWT and bcrypt, file uploads via Multer, and marketplace order/rental workflows.',
+        artifacts: ['backend/server.js', 'jsonwebtoken', 'multer'],
+        tradeoff:
+          'Separated transactional marketplace APIs in Node/Express from ML inference so each service can scale and deploy independently.',
+      },
+      {
+        step: '03',
+        layer: 'AI Price Prediction',
+        module: 'Python + Flask + XGBoost',
+        detail:
+          'Dedicated AI engine predicting agricultural produce prices from seasonal trends and market demand data using Scikit-learn and XGBoost.',
+        artifacts: ['ai-engine/app.py', 'ai-engine/models/', 'farmer_products_500.csv'],
+        tradeoff:
+          'Exposed the ML pipeline over a lightweight Flask REST service rather than running Python subprocesses inside Node.',
+      },
+      {
+        step: '04',
+        layer: 'Data & Cloud Sync',
+        module: 'MongoDB + Firebase Firestore',
+        detail:
+          'Persists core marketplace and user records in MongoDB/Mongoose while leveraging Firebase services for real-time sync and verification.',
+        artifacts: ['mongoose models', 'firebase.json', 'firestore.rules'],
+        tradeoff:
+          'Balanced MongoDB document flexibility for product catalogs with Firebase real-time capabilities.',
+      },
+    ],
+  },
+  {
+    id: 'floodguard-ai',
+    title: 'FloodGuard AI',
+    status: 'ML + Disaster Tech',
+    summary:
+      'AI-powered flood prediction and disaster alert platform analyzing 20 environmental and rainfall factors via an ensemble model with spatial map visualization.',
+    repo: 'https://github.com/anshu1209ol/FloodGuardAi',
+    liveProbeEnabled: false,
+    nodes: [
+      {
+        step: '01',
+        layer: 'Monitoring Dashboard',
+        module: 'React + Leaflet + Chart.js',
+        detail:
+          'Real-time risk monitoring interface featuring interactive Leaflet spatial flood-impact maps, probability gauges, and multilingual UI support.',
+        artifacts: ['frontend/src/', 'react-leaflet', 'chart.js'],
+        tradeoff:
+          'Paired 2D Leaflet geographic mapping with optional Three.js spatial views to keep primary risk dashboards fast on ordinary browsers.',
+      },
+      {
+        step: '02',
+        layer: 'Prediction API',
+        module: 'Python + FastAPI + Pydantic',
+        detail:
+          'Validates 20 environmental and rainfall parameters using Pydantic schemas and serves sub-second flood probability predictions.',
+        artifacts: ['backend/main.py', 'Pydantic schemas', 'BackgroundTasks'],
+        tradeoff:
+          'Chose FastAPI for automatic request validation and async background task support when triggering high-risk alerts.',
+      },
+      {
+        step: '03',
+        layer: 'Ensemble ML Model',
+        module: 'Scikit-learn + XGBoost + Pandas',
+        detail:
+          'Trained ensemble model (Random Forest + XGBoost) evaluating monsoon intensity, topography, drainage, and 17 additional risk factors.',
+        artifacts: ['backend/models/', 'images/feature_importance.png'],
+        tradeoff:
+          'Used tree-based ensemble models for interpretable feature importance rankings over opaque deep-learning baselines.',
+      },
+      {
+        step: '04',
+        layer: 'Automated Alerting',
+        module: 'Async Disaster Notifications',
+        detail:
+          'Automatically dispatches high-risk disaster notifications via background tasks when predicted flood probability crosses critical thresholds.',
+        artifacts: ['alert_dashboard.html', 'mobile_app/'],
+        tradeoff:
+          'Offloaded alert dispatch to FastAPI BackgroundTasks so prediction API responses never block on notification delivery.',
+      },
+    ],
+  },
   {
     id: 'ansul-exe-platform',
     title: 'Ansul.exe Portfolio Platform',
@@ -46,7 +147,7 @@ export const WORKBENCH_SYSTEMS = [
           'Single-source content architecture with centralized API client, timeout guards, and reduced-motion compliance.',
         artifacts: ['src/lib/api.js', 'src/data/portfolioData.js', 'src/components/SystemsWorkbench.jsx'],
         tradeoff:
-          'Removed heavy 3D/particle scripts in favor of semantic HTML, fast font loading, and clean CSS drafting grids.',
+          'Removed heavy decorative 3D/particle scripts in favor of semantic HTML, fast font loading, and clean CSS drafting grids.',
       },
       {
         step: '02',
@@ -80,91 +181,72 @@ export const WORKBENCH_SYSTEMS = [
       },
     ],
   },
-  {
-    id: 'ecoquest-pro',
-    title: 'EcoQuest Pro',
-    status: 'Evolved Build',
-    summary:
-      'TypeScript evolution of the EcoQuest sustainability platform, restructured for type safety and modular frontend scaling.',
-    repo: 'https://github.com/anshu1209ol/EcoquestPro',
-    liveProbeEnabled: false,
-    nodes: [
-      {
-        step: '01',
-        layer: 'Type-Safe Domain',
-        module: 'TypeScript Interfaces',
-        detail:
-          'Replaced untyped JavaScript data structures with explicit TypeScript types to catch state mismatches at compile time.',
-        artifacts: ['Typed component props', 'Structured data models'],
-        tradeoff:
-          'Higher upfront schema discipline in exchange for safer refactoring as features expanded.',
-      },
-      {
-        step: '02',
-        layer: 'Component Architecture',
-        module: 'Modular UI Separation',
-        detail:
-          'Separated presentation blocks from state and activity logic so pages remain maintainable as new eco-initiatives are added.',
-        artifacts: ['Modular layout sections', 'Reusable UI primitives'],
-        tradeoff:
-          'Focused on clean folder boundaries rather than introducing heavy global state libraries prematurely.',
-      },
-      {
-        step: '03',
-        layer: 'Responsive Delivery',
-        module: 'Modern Build Pipeline',
-        detail:
-          'Configured modern frontend tooling for consistent layout behaviour across desktop and mobile viewports.',
-        artifacts: ['Responsive breakpoints', 'Vite/TS build config'],
-        tradeoff:
-          'Prioritized fast page interactivity over decorative animations.',
-      },
-    ],
-  },
-  {
-    id: 'movie-prediction',
-    title: 'Movie Prediction Model',
-    status: 'Experiment',
-    summary:
-      'Data analysis and prediction workflow examining movie metadata to estimate outcomes, paired with a structured results interface.',
-    repo: 'https://github.com/anshu1209ol/Moviepredictionmodel',
-    liveProbeEnabled: false,
-    nodes: [
-      {
-        step: '01',
-        layer: 'Data Preparation',
-        module: 'Python Analysis Pipeline',
-        detail:
-          'Cleaned and structured movie-related datasets to extract features relevant to outcome prediction.',
-        artifacts: ['Python preprocessing scripts', 'Feature inspection'],
-        tradeoff:
-          'Focused on interpretable feature relationships over opaque black-box tuning.',
-      },
-      {
-        step: '02',
-        layer: 'Prediction Logic',
-        module: 'Model Evaluation',
-        detail:
-          'Applied prediction logic in Python to generate repeatable estimates from structured input attributes.',
-        artifacts: ['Prediction module', 'Evaluation checks'],
-        tradeoff:
-          'Kept model dependencies lean so results could be inspected and iterated quickly.',
-      },
-      {
-        step: '03',
-        layer: 'Results Interface',
-        module: 'Frontend Presentation',
-        detail:
-          'Built a frontend structure to present prediction outputs clearly to non-technical users.',
-        artifacts: ['Results view', 'Input-to-output mapping'],
-        tradeoff:
-          'Designed for clarity of output rather than complex real-time streaming.',
-      },
-    ],
-  },
 ];
 
 export const PROJECTS = [
+  {
+    id: 'agrolink-ai',
+    title: 'AgroLink AI — Full Stack AI Agriculture Platform',
+    status: 'Completed',
+    year: '2025',
+    tagline:
+      'Direct farmer-to-consumer marketplace with AI price prediction, farmer verification, equipment rental, and multilingual dashboards.',
+    problem:
+      'Small-scale farmers lose margin to supply-chain intermediaries and lack transparent, localized price forecasting and equipment access.',
+    objective:
+      'Build a unified full-stack platform connecting farmers directly with consumers while integrating AI-driven price estimates and peer-to-peer equipment rentals.',
+    contribution:
+      'Built the React + TypeScript web interface, Node.js/Express REST workflows with JWT authentication, MongoDB/Firebase data integration, and the Python/XGBoost price prediction service.',
+    architecture:
+      'Multi-service architecture: React + TypeScript web client (`web-app`), Express + MongoDB + Firebase Admin API (`backend`), and Python Flask + Scikit-learn/XGBoost inference engine (`ai-engine`).',
+    challenges:
+      'Coordinating authentication, verification state, and multilingual content cleanly across marketplace listings, equipment rentals, and ML prediction endpoints.',
+    tech: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Tailwind CSS'],
+    github: 'https://github.com/anshu1209ol/AgroLink',
+    live: null,
+  },
+  {
+    id: 'floodguard-ai',
+    title: 'FloodGuard AI — AI-Powered Flood Prediction System',
+    status: 'Completed',
+    year: '2025',
+    tagline:
+      'Ensemble ML flood risk system analyzing 20 environmental and rainfall factors with map-based spatial visualization and automated alerts.',
+    problem:
+      'Regional flood monitoring often lacks accessible real-time risk probability tools that combine multi-factor rainfall data with spatial impact maps.',
+    objective:
+      'Develop an ensemble ML prediction API and monitoring dashboard capable of evaluating 20 environmental factors and triggering automated high-risk alerts.',
+    contribution:
+      'Developed the Python FastAPI prediction service using Scikit-learn and XGBoost, built React monitoring dashboards with Leaflet map visualizations, and wired automated risk alerting.',
+    architecture:
+      'React + Vite frontend (Leaflet maps, Chart.js gauges) backed by a containerized Python FastAPI service running a Random Forest + XGBoost ensemble model.',
+    challenges:
+      'Handling 20-feature environmental input validation cleanly while keeping high-risk notification tasks non-blocking during prediction requests.',
+    tech: ['React.js', 'Python', 'FastAPI', 'Scikit-learn', 'XGBoost', 'Pandas', 'Tailwind CSS'],
+    github: 'https://github.com/anshu1209ol/FloodGuardAi',
+    live: null,
+  },
+  {
+    id: 'taskflow-ai',
+    title: 'TaskFlow AI — Cloud-Based Smart To-Do List',
+    status: 'Completed',
+    year: '2025',
+    tagline:
+      'Cloud-synced task management application with Firebase Firestore real-time persistence and multi-device authentication.',
+    problem:
+      'Local-only task lists fail to stay synchronized across devices and lack structured user-scoped cloud persistence.',
+    objective:
+      'Deliver a responsive, component-driven task manager with real-time cloud sync, authentication, and documented system architecture.',
+    contribution:
+      'Designed and built the React + Tailwind CSS interface, implemented Firebase Authentication and Firestore real-time sync, and authored the formal system architecture and technical design report.',
+    architecture:
+      'Component-driven React.js SPA connected directly to Firebase Auth and Cloud Firestore for real-time multi-device state synchronization.',
+    challenges:
+      'Structuring Firestore security rules and real-time listeners so multi-device updates remain consistent without redundant re-renders.',
+    tech: ['React.js', 'Firebase', 'Firestore', 'Tailwind CSS'],
+    github: 'https://github.com/anshu1209ol',
+    live: null,
+  },
   {
     id: 'ansul-exe',
     title: 'Ansul.exe Portfolio & API',
@@ -172,11 +254,11 @@ export const PROJECTS = [
     year: '2026',
     tagline: 'Full-stack engineering monograph and serverless Fastify + MongoDB backend.',
     problem:
-      'Standard developer portfolios often rely on static mocks, expose hardcoded fallback URIs, or hide broken contact/document flows.',
+      'Standard developer portfolios often rely on static mocks, expose hardcoded fallback URIs, or hide broken contact and document flows.',
     objective:
       'Build an original, fast, database-backed personal platform with honest API states, hardened validation, and an interactive architecture workbench.',
     contribution:
-      'Designed and implemented the entire React + Vite frontend, refactored the Fastify serverless backend, removed unsafe DB fallbacks, and added rate-limited contact persistence.',
+      'Designed and implemented the React + Vite frontend, refactored the Fastify serverless backend, removed unsafe DB fallbacks, and added rate-limited contact persistence.',
     architecture:
       'React 19 SPA communicating via a centralized fetch client to Fastify 5 serverless endpoints backed by Mongoose and MongoDB.',
     challenges:
@@ -185,136 +267,78 @@ export const PROJECTS = [
     github: 'https://github.com/anshu1209ol/anshulportfolio12',
     live: 'https://www.anshulsingh.me/',
   },
-  {
-    id: 'ecoquest-pro',
-    title: 'EcoQuest Pro',
-    status: 'Completed',
-    year: '2025',
-    tagline: 'TypeScript-first sustainability web application with structured frontend architecture.',
-    problem:
-      'The initial EcoQuest prototype lacked type safety and modular separation, making feature additions error-prone.',
-    objective:
-      'Re-architect the platform in TypeScript with cleaner component boundaries and scalable project organization.',
-    contribution:
-      'Led the TypeScript migration, defined structured frontend modules, and improved UI consistency across viewports.',
-    architecture:
-      'Modular TypeScript frontend organized by feature responsibilities and reusable UI components.',
-    challenges:
-      'Refactoring untyped DOM/script patterns into strict TypeScript components while preserving all existing user flows.',
-    tech: ['TypeScript', 'Frontend Architecture', 'Responsive UI'],
-    github: 'https://github.com/anshu1209ol/EcoquestPro',
-    live: null,
-  },
-  {
-    id: 'ecoquest',
-    title: 'EcoQuest',
-    status: 'Completed',
-    year: '2024',
-    tagline: 'Environmental awareness and sustainability participation platform.',
-    problem:
-      'Encouraging everyday participation in sustainability initiatives requires clear, low-friction web interfaces.',
-    objective:
-      'Create an accessible, responsive web platform that introduces eco-friendly activities cleanly.',
-    contribution:
-      'Designed and built the responsive layout, interactive activity sections, and core JavaScript behaviours.',
-    architecture:
-      'Lightweight semantic HTML, CSS, and vanilla JavaScript frontend.',
-    challenges:
-      'Balancing visual engagement with fast load times on mobile connections without heavy frameworks.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/anshu1209ol/Ecoquest',
-    live: null,
-  },
-  {
-    id: 'movie-prediction',
-    title: 'Movie Prediction Model',
-    status: 'Experiment',
-    year: '2024',
-    tagline: 'Python data analysis and outcome prediction workflow with a frontend results view.',
-    problem:
-      'Raw movie datasets are noisy and difficult to interpret without structured feature analysis and a clear presentation layer.',
-    objective:
-      'Analyze movie metadata, build repeatable prediction logic, and surface results in a clean frontend structure.',
-    contribution:
-      'Implemented the Python data analysis and prediction logic alongside the frontend results interface.',
-    architecture:
-      'Python data-processing and prediction pipeline paired with a structured web presentation layer.',
-    challenges:
-      'Selecting clean, meaningful features from raw datasets and translating model outputs into understandable UI states.',
-    tech: ['Python', 'Data Analysis', 'Prediction Logic', 'Frontend UI'],
-    github: 'https://github.com/anshu1209ol/Moviepredictionmodel',
-    live: null,
-  },
 ];
 
 export const EDUCATION = [
   {
     level: 'University',
-    institution: 'Amity University Madhya Pradesh',
-    degree: 'B.Tech in Information Technology',
+    institution: 'Amity University, Gwalior, MP',
+    degree: 'B.Tech, Information Technology (CGPA: 7.3 / 10)',
     location: 'Gwalior, Madhya Pradesh',
-    duration: '2024 – Present',
+    duration: '2024 – 2028',
     points: [
-      'Studying core computer science: Programming, Data Structures, Software Engineering, and Database Management.',
-      'Building full-stack web applications and applied AI/ML student projects.',
-      'Participating in hackathons, technical paper presentations, and developer events.',
+      'Pursuing B.Tech in Information Technology with focus on full-stack web development, REST APIs, databases, and applied ML integration.',
+      'Strengthening Data Structures & Algorithms, TypeScript, and Next.js alongside academic coursework.',
     ],
   },
   {
-    level: 'Senior Secondary (Class 12)',
-    institution: 'Ebenezer Hr. Sec. School',
-    degree: 'CBSE — Science Stream (Mathematics & Computer Science)',
+    level: 'Senior Secondary (Class XII)',
+    institution: 'Ebenezer Hr. Sec. School, Gwalior, MP',
+    degree: 'Central Board of Secondary Education (CBSE)',
     location: 'Gwalior, Madhya Pradesh',
     duration: '2024',
     points: [
-      'Built a strong analytical foundation in Mathematics and Computer Science.',
-      'Participated in school academic and technical activities.',
-    ],
-  },
-  {
-    level: 'Secondary School (Class 10)',
-    institution: 'Ebenezer Hr. Sec. School',
-    degree: 'Central Board of Secondary Education (CBSE)',
-    location: 'Gwalior, Madhya Pradesh',
-    duration: '2022',
-    points: [
-      'Developed early interest in computing, programming, and technical problem-solving.',
-      'Participated in school projects and academic competitions.',
+      'Completed Higher Secondary Education (Class XII, CBSE).',
     ],
   },
 ];
 
 export const EXPERIENCE = [
   {
-    role: 'Full-Stack / Web Developer (Student & Independent Projects)',
-    organization: 'Personal & Academic Engineering Builds',
+    role: 'Operations & Website Management',
+    organization: 'Arunya NGO',
+    duration: '2025',
+    summary:
+      'Coordinated day-to-day NGO operations with faculty and volunteer teams while managing the organization’s website end-to-end.',
+    highlights: [
+      'Managed content updates, hosting, uptime, and domain configuration end-to-end.',
+      'Improved site structure and responsiveness to communicate programs clearly to visitors and donors.',
+      'Handled technical troubleshooting and coordinated with hosting providers to resolve downtime and deployment issues.',
+    ],
+  },
+  {
+    role: 'Full Stack Web Developer (Independent & Academic Builds)',
+    organization: 'Personal Engineering Projects',
     duration: '2024 – Present',
     summary:
-      'Built and shipped multiple full-stack web applications and data-driven tools while pursuing B.Tech IT at Amity University Madhya Pradesh.',
+      'Built and shipped production-style full-stack and AI-integrated web platforms using React.js, TypeScript, Node.js, Express/Fastify, MongoDB, and Python.',
     highlights: [
-      'Designed responsive frontend interfaces in React, TypeScript, and Tailwind CSS with accessible navigation.',
-      'Built REST APIs with Node.js/Fastify and MongoDB/Mongoose, including validation and serverless deployment on Vercel.',
-      'Practiced disciplined Git/GitHub workflows, branch recovery, and iterative architecture refactoring.',
+      'Designed REST APIs with JWT authentication, input validation, and MongoDB/Firebase persistence.',
+      'Integrated Python Scikit-learn and XGBoost models into web dashboards and backend services.',
     ],
   },
 ];
 
 export const SKILL_GROUPS = [
   {
+    category: 'Languages',
+    items: ['JavaScript', 'TypeScript', 'Java', 'Python'],
+  },
+  {
     category: 'Frontend',
-    items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML / CSS', 'Redux'],
+    items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Responsive Design'],
   },
   {
     category: 'Backend & APIs',
-    items: ['Node.js', 'Fastify', 'Express.js', 'Python', 'Django', 'REST APIs', 'GraphQL'],
+    items: ['Node.js', 'Express.js', 'Fastify', 'REST API Design', 'JWT Authentication'],
   },
   {
     category: 'Databases',
-    items: ['MongoDB', 'Mongoose', 'PostgreSQL', 'MySQL', 'Firebase', 'Supabase'],
+    items: ['MongoDB', 'MySQL', 'Firebase / Firestore'],
   },
   {
-    category: 'Tooling & Workflow',
-    items: ['Git', 'GitHub', 'Vite', 'Docker', 'Postman', 'Vercel'],
+    category: 'Tools, Platforms & ML',
+    items: ['Git', 'GitHub', 'VS Code', 'Postman', 'Docker (Basics)', 'Vercel', 'Scikit-learn', 'XGBoost'],
   },
 ];
 
@@ -393,30 +417,30 @@ export const AWARDS_AND_ACTIVITIES = [
 export const SERVICES = [
   {
     id: 'web-apps',
-    title: 'Custom Web Applications',
-    scope: 'React · TypeScript · Next.js',
+    title: 'Full-Stack Web Applications',
+    scope: 'React.js · TypeScript · Tailwind CSS',
     description:
-      'End-to-end web interfaces and client portals engineered for speed, responsiveness, and maintainable code structure.',
+      'Responsive, component-driven web platforms with clean state management, authentication, and multi-device cloud sync.',
   },
   {
     id: 'backend-apis',
-    title: 'API & Database Systems',
-    scope: 'Node.js · Fastify · MongoDB / PostgreSQL',
+    title: 'Backend Systems & REST APIs',
+    scope: 'Node.js · Express / Fastify · MongoDB / Firebase',
     description:
-      'Validated REST backends, schema design, and serverless deployments with clean error handling and data persistence.',
+      'Structured REST APIs, JWT authentication, database schema design, and reliable hosting/deployment workflows.',
   },
   {
-    id: 'business-systems',
-    title: 'Business & Inventory Dashboards',
-    scope: 'Internal Tools · Operations · Reporting',
+    id: 'ai-integration',
+    title: 'AI & ML Web Integration',
+    scope: 'Python · Scikit-learn · XGBoost · FastAPI',
     description:
-      'Focused operational tools for tracking records, workflows, and sales/inventory data without bloated SaaS overhead.',
+      'Connecting trained prediction models and data pipelines to interactive web dashboards and automated alert workflows.',
   },
   {
-    id: 'automation',
-    title: 'Workflow Automation & Data Tools',
-    scope: 'Python · Scripting · Integrations',
+    id: 'org-sites',
+    title: 'Organization & Operations Websites',
+    scope: 'Content · Hosting · Uptime & Maintenance',
     description:
-      'Practical scripts and lightweight pipelines that connect datasets, automate repetitive tasks, and surface clear outputs.',
+      'End-to-end website management, structural responsiveness upgrades, domain setup, and deployment troubleshooting.',
   },
 ];
