@@ -1,11 +1,13 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, lazy, Suspense, useEffect } from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Navigation from './components/Navigation';
+import CommandPalette from './components/CommandPalette';
 import Hero from './components/Hero';
 import FeaturedWork from './components/FeaturedWork';
 import ArchitectureStage from './components/ArchitectureStage';
 import { PROFILE, WORKBENCH_SYSTEMS } from './data/portfolioData';
 
+const InnovationLab = lazy(() => import('./components/InnovationLab'));
 const ProfileSection = lazy(() => import('./components/ProfileSection'));
 const CredentialsSection = lazy(() => import('./components/CredentialsSection'));
 const ServicesSection = lazy(() => import('./components/ServicesSection'));
@@ -15,22 +17,44 @@ function App() {
   const [selectedSystemId, setSelectedSystemId] = useState(WORKBENCH_SYSTEMS[0].id);
   const [selectedServiceTopic, setSelectedServiceTopic] = useState('');
   const [replayTrigger, setReplayTrigger] = useState(0);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const handleReplayIntro = () => {
     sessionStorage.removeItem('ansul_intro_seen');
     setReplayTrigger((c) => c + 1);
   };
 
+  useEffect(() => {
+    const onGlobalKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((p) => !p);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-void text-text-primary selection:bg-silver selection:text-void">
+    <div className="min-h-screen bg-void text-text-primary selection:bg-cool selection:text-void">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-text-primary focus:text-void focus:text-xs"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-cool focus:text-void focus:text-xs"
       >
         Skip to main content
       </a>
 
-      <Navigation onReplayIntro={handleReplayIntro} />
+      <Navigation
+        onReplayIntro={handleReplayIntro}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
+
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onSelectSystem={setSelectedSystemId}
+        onReplayIntro={handleReplayIntro}
+      />
 
       <main id="main-content">
         <Hero key={replayTrigger} onReplayIntro={handleReplayIntro} />
@@ -46,6 +70,7 @@ function App() {
             </div>
           }
         >
+          <InnovationLab />
           <ProfileSection />
           <CredentialsSection />
           <ServicesSection onSelectService={setSelectedServiceTopic} />
@@ -65,7 +90,7 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ansul's GitHub"
-              className="text-text-secondary hover:text-text-primary transition-colors"
+              className="text-text-secondary hover:text-cool transition-colors"
             >
               <Github size={17} />
             </a>
@@ -74,14 +99,14 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ansul's LinkedIn"
-              className="text-text-secondary hover:text-text-primary transition-colors"
+              className="text-text-secondary hover:text-cool transition-colors"
             >
               <Linkedin size={17} />
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
               aria-label="Email Ansul"
-              className="text-text-secondary hover:text-accent transition-colors"
+              className="text-text-secondary hover:text-warm transition-colors"
             >
               <Mail size={17} />
             </a>

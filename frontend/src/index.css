@@ -5,15 +5,16 @@
   --color-obsidian: #131317;
   --color-panel: #1a1a20;
   --color-elevated: #23232b;
-  --color-hairline: rgba(244, 242, 237, 0.1);
+  --color-hairline: rgba(244, 242, 237, 0.11);
   --color-hairline-strong: rgba(244, 242, 237, 0.24);
 
   --color-text-primary: #f4f2ed;
   --color-text-secondary: #c8c6c0;
-  --color-text-muted: #7e7d78;
+  --color-text-muted: #84827c;
 
+  --color-warm: #e86a42;
+  --color-cool: #2dd4bf;
   --color-silver: #d4d2cc;
-  --color-accent: #e0dcd3;
 
   --font-display: 'Syne', system-ui, sans-serif;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
@@ -42,9 +43,37 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-silver);
+    outline: 2px solid var(--color-cool);
     outline-offset: 3px;
   }
+}
+
+/* 3D Collectible Flash Card Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
 }
 
 @keyframes flowPulse {
@@ -64,16 +93,17 @@
   background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 198, 192, 0.2);
+  background: rgba(200, 198, 192, 0.22);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-silver);
+  background: var(--color-warm);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .animate-float-slow,
   .animate-flow-pulse {
     animation: none;
   }

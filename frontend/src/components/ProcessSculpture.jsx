@@ -1,12 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-/**
- * Procedural 3D folded-surface sculpture representing "A Process in Motion":
- * - 0.0-0.5s: single point of light + expanding vector lines
- * - 0.5-1.5s: interlocking folded metallic facets assemble with sweeping specular light
- * - 1.5-2.5s: sculpture recedes into the homepage ambient motif
- */
 const hasWebGLSupport = () => {
   if (typeof window === 'undefined') return false;
   try {
@@ -17,14 +11,25 @@ const hasWebGLSupport = () => {
   }
 };
 
-const ProcessSculpture = ({ phase = 'resting' }) => {
+/**
+ * Continuous interactive 3D folded-surface sculpture.
+ * Supports smooth pointer rotation, resting-state return, warm/cool dynamic lighting,
+ * slow geometry deformation, and viewport/tab-visibility pausing.
+ */
+const ProcessSculpture = ({
+  phase = 'resting',
+  complexity = 7,
+  speed = 1,
+  wireframeOnly = false,
+  lightMode = 'dual',
+}) => {
   const containerRef = useRef(null);
-  const phaseRef = useRef(phase);
+  const propsRef = useRef({ phase, speed, wireframeOnly, lightMode });
   const [webglSupported] = useState(hasWebGLSupport);
 
   useEffect(() => {
-    phaseRef.current = phase;
-  }, [phase]);
+    propsRef.current = { phase, speed, wireframeOnly, lightMode };
+  }, [phase, speed, wireframeOnly, lightMode]);
 
   useEffect(() => {
     if (!webglSupported) return;
@@ -52,90 +57,71 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
       0.1,
       60
     );
-    camera.position.set(0, 0.15, 6.4);
+    camera.position.set(0, 0.15, 6.5);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
 
-    // Lighting: single warm-silver key light + subtle cool rim
-    const keyLight = new THREE.PointLight(0xf4f2ed, 18, 22);
-    keyLight.position.set(0, 0, 2.5);
-    scene.add(keyLight);
+    // Dual warm & cool chromatic lights
+    const warmLight = new THREE.PointLight(0xe86a42, 24, 24);
+    warmLight.position.set(-2.5, 1.8, 2.8);
+    scene.add(warmLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc8c6c0, 1.4);
-    rimLight.position.set(-4, 3, -2);
-    scene.add(rimLight);
+    const coolLight = new THREE.PointLight(0x2dd4bf, 22, 24);
+    coolLight.position.set(2.5, -1.4, 2.6);
+    scene.add(coolLight);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.18);
+    const ambient = new THREE.AmbientLight(0xf4f2ed, 0.28);
     scene.add(ambient);
 
-    // Sculpture root group
     const sculptureGroup = new THREE.Group();
     scene.add(sculptureGroup);
 
-    // Central point-of-light core
-    const coreGeo = new THREE.OctahedronGeometry(0.08, 0);
+    // Core point of light
+    const coreGeo = new THREE.OctahedronGeometry(0.09, 0);
     const coreMat = new THREE.MeshBasicMaterial({
       color: 0xf4f2ed,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.9,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     sculptureGroup.add(coreMesh);
 
-    // Expanding architectural guide lines
-    const linePositions = new Float32Array([
-      -2.6, 0, 0, 2.6, 0, 0,
-      0, -2.2, 0, 0, 2.2, 0,
-      -1.6, -1.6, -1.0, 1.6, 1.6, 1.0,
-      -1.6, 1.6, 1.0, 1.6, -1.6, -1.0,
-    ]);
-    const linesGeo = new THREE.BufferGeometry();
-    linesGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-    const linesMat = new THREE.LineBasicMaterial({
-      color: 0xc8c6c0,
-      transparent: true,
-      opacity: 0.28,
-    });
-    const guideLines = new THREE.LineSegments(linesGeo, linesMat);
-    sculptureGroup.add(guideLines);
-
-    // Procedural folded metallic facets (6 interlocking folded planes)
     const facetMaterial = new THREE.MeshStandardMaterial({
       color: 0xd4d2cc,
-      metalness: 0.88,
+      metalness: 0.85,
       roughness: 0.24,
       flatShading: true,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.88,
+      wireframe: wireframeOnly,
     });
 
     const edgeMaterial = new THREE.LineBasicMaterial({
       color: 0xf4f2ed,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.42,
     });
 
     const foldedUnits = [];
-    const facetCount = isSmallScreen ? 5 : 7;
+    const facetCount = isSmallScreen ? Math.min(complexity, 6) : complexity;
 
     for (let i = 0; i < facetCount; i++) {
       const unitGroup = new THREE.Group();
       const angle = (i / facetCount) * Math.PI * 2;
 
-      // Custom folded-ribbon geometry (4 vertices forming 2 angled triangles)
       const geom = new THREE.BufferGeometry();
-      const vertices = new Float32Array([
+      const baseVertices = new Float32Array([
         0.0, 0.0, 0.0,
-        1.15, 0.48, 0.28,
-        0.62, 1.18, -0.34,
-        1.15, 0.48, 0.28,
-        1.65, -0.32, -0.18,
-        0.62, 1.18, -0.34,
+        1.15, 0.5, 0.28,
+        0.6, 1.22, -0.35,
+        1.15, 0.5, 0.28,
+        1.68, -0.34, -0.18,
+        0.6, 1.22, -0.35,
       ]);
-      geom.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+      geom.setAttribute('position', new THREE.BufferAttribute(baseVertices.slice(), 3));
       geom.computeVertexNormals();
 
       const mesh = new THREE.Mesh(geom, facetMaterial);
@@ -144,19 +130,20 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
       unitGroup.add(mesh);
       unitGroup.add(edges);
 
-      unitGroup.rotation.set(
-        Math.sin(angle) * 0.55,
-        angle,
-        Math.cos(angle) * 0.45
-      );
+      unitGroup.rotation.set(Math.sin(angle) * 0.55, angle, Math.cos(angle) * 0.45);
       unitGroup.position.set(
         Math.cos(angle) * 0.18,
         Math.sin(angle) * 0.14,
-        (i - facetCount / 2) * 0.08
+        (i - facetCount / 2) * 0.09
       );
 
       sculptureGroup.add(unitGroup);
-      foldedUnits.push({ group: unitGroup, baseRot: unitGroup.rotation.clone(), geom });
+      foldedUnits.push({
+        group: unitGroup,
+        baseRot: unitGroup.rotation.clone(),
+        geom,
+        baseVertices,
+      });
     }
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -164,7 +151,13 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
       pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
       pointer.ty = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
+    const onPointerLeave = () => {
+      pointer.tx = 0;
+      pointer.ty = 0;
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('mouseleave', onPointerLeave);
 
     const onResize = () => {
       if (!container) return;
@@ -176,8 +169,9 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
     };
     window.addEventListener('resize', onResize);
 
-    // Pause rendering when outside viewport
     let isVisible = true;
+    let isTabActive = !document.hidden;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
@@ -186,54 +180,85 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
     );
     observer.observe(container);
 
+    const onVisibilityChange = () => {
+      isTabActive = !document.hidden;
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     let frameId = null;
     const clock = new THREE.Clock();
 
     const animate = () => {
-      if (isVisible) {
-        const t = clock.getElapsedTime();
+      if (isVisible && isTabActive) {
+        const { phase: curPhase, speed: curSpeed, wireframeOnly: wf, lightMode: lm } =
+          propsRef.current;
+        const t = clock.getElapsedTime() * curSpeed;
+
+        // Smooth pointer interpolation & resting return
         pointer.x += (pointer.tx - pointer.x) * 0.05;
         pointer.y += (pointer.ty - pointer.y) * 0.05;
 
-        const currentPhase = phaseRef.current;
+        facetMaterial.wireframe = wf;
 
-        // Smoothly interpolate sculpture position/scale based on intro phase
+        if (lm === 'warm') {
+          warmLight.intensity = 28;
+          coolLight.intensity = 6;
+        } else if (lm === 'cool') {
+          warmLight.intensity = 6;
+          coolLight.intensity = 28;
+        } else {
+          warmLight.intensity = 24;
+          coolLight.intensity = 22;
+        }
+
         let targetX = 0;
         let targetZ = 0;
         let targetScale = 1;
-        let targetOpacity = 0.92;
+        let targetOpacity = 0.88;
 
-        if (currentPhase === 'spark') {
-          targetScale = 0.18;
-          targetOpacity = 0.25;
-        } else if (currentPhase === 'assemble') {
-          targetScale = 1.05;
-          targetOpacity = 0.95;
-        } else if (currentPhase === 'dissolve' || currentPhase === 'resting') {
-          targetX = isSmallScreen ? 0.2 : 1.15;
-          targetZ = -1.6;
-          targetScale = isSmallScreen ? 0.78 : 0.92;
-          targetOpacity = 0.42;
+        if (curPhase === 'spark') {
+          targetScale = 0.2;
+          targetOpacity = 0.35;
+        } else if (curPhase === 'assemble') {
+          targetScale = 1.06;
+          targetOpacity = 0.94;
+        } else if (curPhase === 'dissolve' || curPhase === 'resting') {
+          targetX = isSmallScreen ? 0.15 : 1.05;
+          targetZ = -1.4;
+          targetScale = isSmallScreen ? 0.8 : 0.94;
+          targetOpacity = 0.56;
         }
 
-        sculptureGroup.position.x += (targetX - sculptureGroup.position.x) * 0.06;
-        sculptureGroup.position.z += (targetZ - sculptureGroup.position.z) * 0.06;
-        const s = sculptureGroup.scale.x + (targetScale - sculptureGroup.scale.x) * 0.07;
+        sculptureGroup.position.x += (targetX - sculptureGroup.position.x) * 0.05;
+        sculptureGroup.position.z += (targetZ - sculptureGroup.position.z) * 0.05;
+        const s = sculptureGroup.scale.x + (targetScale - sculptureGroup.scale.x) * 0.06;
         sculptureGroup.scale.setScalar(s);
 
         facetMaterial.opacity += (targetOpacity - facetMaterial.opacity) * 0.06;
-        edgeMaterial.opacity = facetMaterial.opacity * 0.48;
+        edgeMaterial.opacity = facetMaterial.opacity * 0.52;
 
-        // Slow, deliberate rotation + pointer responsiveness
-        sculptureGroup.rotation.y = t * 0.16 + pointer.x * 0.35;
-        sculptureGroup.rotation.x = Math.sin(t * 0.25) * 0.12 + pointer.y * 0.2;
+        // Continuous ambient rotation + pointer parallax + camera interpolation
+        sculptureGroup.rotation.y = t * 0.18 + pointer.x * 0.4;
+        sculptureGroup.rotation.x = Math.sin(t * 0.25) * 0.14 + pointer.y * 0.24;
 
-        // Sweep specular light across metallic facets
-        keyLight.position.x = Math.sin(t * 0.9) * 3.5 + pointer.x * 2.0;
-        keyLight.position.y = Math.cos(t * 0.7) * 2.5 + pointer.y * 2.0;
+        camera.position.x += (pointer.x * 0.45 - camera.position.x) * 0.04;
+        camera.position.y += (0.15 + pointer.y * 0.25 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
 
+        warmLight.position.x = Math.sin(t * 0.7) * 3.5 + pointer.x * 2.0;
+        warmLight.position.y = Math.cos(t * 0.5) * 2.2 + pointer.y * 2.0;
+        coolLight.position.x = Math.cos(t * 0.6) * 3.2 - pointer.x * 1.8;
+        coolLight.position.y = Math.sin(t * 0.8) * 2.2 - pointer.y * 1.8;
+
+        // Subtle continuous geometry deformation
         foldedUnits.forEach((unit, idx) => {
-          unit.group.rotation.z = unit.baseRot.z + Math.sin(t * 0.6 + idx * 0.7) * 0.08;
+          unit.group.rotation.z = unit.baseRot.z + Math.sin(t * 0.55 + idx * 0.8) * 0.09;
+          const posAttr = unit.geom.getAttribute('position');
+          const arr = posAttr.array;
+          const base = unit.baseVertices;
+          arr[11] = base[11] + Math.sin(t * 0.9 + idx) * 0.08;
+          arr[14] = base[14] + Math.cos(t * 0.8 + idx) * 0.08;
+          posAttr.needsUpdate = true;
         });
 
         renderer.render(scene, camera);
@@ -249,47 +274,48 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
     return () => {
       if (frameId !== null) cancelAnimationFrame(frameId);
       observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.removeEventListener('mouseleave', onPointerLeave);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
 
       coreGeo.dispose();
       coreMat.dispose();
-      linesGeo.dispose();
-      linesMat.dispose();
       facetMaterial.dispose();
       edgeMaterial.dispose();
-      foldedUnits.forEach((u) => {
-        u.geom.dispose();
-      });
+      foldedUnits.forEach((u) => u.geom.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [webglSupported]);
+  }, [webglSupported, complexity]);
 
   if (!webglSupported) {
-    // Optimized 2D SVG fallback when WebGL is unavailable
     return (
       <div
         aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-35"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40"
       >
-        <svg viewBox="0 0 400 400" className="w-[340px] sm:w-[480px] h-auto">
+        <svg viewBox="0 0 400 400" className="w-[340px] sm:w-[460px] h-auto">
+          <defs>
+            <linearGradient id="fallbackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#e86a42" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#2dd4bf" stopOpacity="0.6" />
+            </linearGradient>
+          </defs>
           <polygon
             points="200,40 330,130 280,310 120,310 70,130"
             fill="none"
-            stroke="#c8c6c0"
-            strokeWidth="1"
+            stroke="url(#fallbackGrad)"
+            strokeWidth="1.2"
           />
           <polygon
             points="200,85 295,165 235,280 140,250 115,150"
-            fill="rgba(212,210,204,0.08)"
+            fill="rgba(232,106,66,0.08)"
             stroke="#f4f2ed"
-            strokeWidth="1"
+            strokeWidth="0.9"
           />
-          <line x1="200" y1="40" x2="200" y2="280" stroke="#c8c6c0" strokeWidth="0.7" />
-          <line x1="70" y1="130" x2="295" y2="165" stroke="#c8c6c0" strokeWidth="0.7" />
         </svg>
       </div>
     );
