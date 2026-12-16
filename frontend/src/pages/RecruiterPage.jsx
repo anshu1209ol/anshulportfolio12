@@ -30,6 +30,9 @@ const RecruiterPage = () => {
               <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-1.5 text-text-primary hover:text-warm">
                 <Mail size={14} /> {PROFILE.email}
               </a>
+              <Link to="/credentials" className="inline-flex items-center gap-1 text-cool hover:underline">
+                Credentials Centre →
+              </Link>
             </div>
           </div>
 

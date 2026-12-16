@@ -120,6 +120,17 @@ const ProjectXRay = ({ project, onExit }) => {
                     setSimulating(false);
                     setSelectedStep(layer.step);
                   }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                      e.preventDefault();
+                      setSimulating(false);
+                      setSelectedStep(layers[(idx + 1) % layers.length].step);
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      setSimulating(false);
+                      setSelectedStep(layers[(idx - 1 + layers.length) % layers.length].step);
+                    }
+                  }}
                   className={`w-full p-4 border text-left transition-colors relative ${
                     isSelected
                       ? 'bg-panel border-cool'

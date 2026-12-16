@@ -568,44 +568,48 @@ export const SKILL_GROUPS = [
 
 export const FALLBACK_CERTIFICATES = [
   {
-    title: 'Certificate of Innovation (IIIM)',
-    issuer: 'IIIM',
+    title: 'Latest Innovations in IT Field — AI-Driven Cyber Security PPT',
+    issuer: 'Amity School of Engineering and Technology, Amity University MP',
     description:
-      'Awarded for innovation and research methodologies demonstrated during the program.',
+      'Presented PPT titled "Securing the future with AI driven cyber security" at Amity University Madhya Pradesh, Gwalior.',
     pdfUrl: '/certificates/Certificate inovation .pdf',
-    date: '2024',
+    date: '27 Sep 2024',
     featured: true,
   },
   {
-    title: 'Certificate of Participation',
-    issuer: 'Event Organizers',
-    description: 'Recognized for active participation and contribution to the technical event.',
-    pdfUrl: '/certificates/393d1059-7fb9-4bb4-bdbd-64b8d1925d9f.pdf',
-    date: '2023',
-    featured: true,
-  },
-  {
-    title: 'Achievement Award',
-    issuer: 'Tech Institute',
-    description: 'Awarded for completing the required coursework with distinction.',
-    pdfUrl: '/certificates/62e905a6-5479-43e5-b6d2-4fccd2211654.pdf',
-    date: '2023',
-    featured: false,
-  },
-  {
-    title: 'Completion Certificate',
-    issuer: 'Online Academy',
-    description: 'Acknowledging the completion of the advanced training module.',
-    pdfUrl: '/certificates/92e1f762-b8c4-48ff-a68b-e5ec21d3a7f5.pdf',
-    date: '2022',
-    featured: false,
-  },
-  {
-    title: 'Excellence Certification',
-    issuer: 'Skill Development Board',
-    description: 'Certified for demonstrating excellence in practical implementations.',
+    title: 'HACKSAGON 2026 — Ideation Phase',
+    issuer: 'ABV-IIITM IEEE Student Branch & IEEE MP Section',
+    description:
+      'Certificate of Participation in the Ideation Phase of HACKSAGON 2026.',
     pdfUrl: '/certificates/f787c04f-7d83-4fbb-9b4f-21b4c329f798.pdf',
-    date: '2024',
+    date: '2026',
+    featured: true,
+  },
+  {
+    title: 'Code Slayer 2k25',
+    issuer: 'National Institute of Technology (NIT), Delhi (Unstop)',
+    description:
+      'Certificate of Participation in Code Slayer 2k25 organised by NIT Delhi.',
+    pdfUrl: '/certificates/393d1059-7fb9-4bb4-bdbd-64b8d1925d9f.pdf',
+    date: '2025',
+    featured: true,
+  },
+  {
+    title: 'Build With Gemini — Prototype & Demo Video Submission',
+    issuer: 'Cluster Innovation Centre, University of Delhi (Unstop)',
+    description:
+      'Certificate of Participation in Prototype and Demo video submission of Build With Gemini.',
+    pdfUrl: '/certificates/62e905a6-5479-43e5-b6d2-4fccd2211654.pdf',
+    date: 'Unstop Verified',
+    featured: false,
+  },
+  {
+    title: 'Ideathon 1.0 — From Idea to Prototype',
+    issuer: 'Lloyd Institute of Engineering and Technology (Unstop)',
+    description:
+      'Certificate of Participation in Ideathon 1.0 – From Idea to Prototype.',
+    pdfUrl: '/certificates/92e1f762-b8c4-48ff-a68b-e5ec21d3a7f5.pdf',
+    date: 'Unstop Verified',
     featured: false,
   },
 ];

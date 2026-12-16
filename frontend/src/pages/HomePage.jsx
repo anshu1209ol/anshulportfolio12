@@ -25,9 +25,9 @@ const ECOSYSTEM_ROUTES = [
     icon: FlaskConical,
   },
   {
-    title: 'Creative Playground',
-    desc: 'Procedural 3D geometry studio, sorting visualizer, and pointer motion canvas.',
-    to: '/playground',
+    title: 'Credentials Centre',
+    desc: 'Verified certificates, awards, and downloadable résumé PDF.',
+    to: '/credentials',
     icon: Compass,
   },
 ];

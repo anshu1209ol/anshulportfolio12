@@ -23,7 +23,7 @@ const QUICK_LINKS = [
   { label: 'Projects', to: '/projects' },
   { label: 'Workbench', to: '/workbench' },
   { label: 'Lab', to: '/lab' },
-  { label: 'Playground', to: '/playground' },
+  { label: 'Credentials', to: '/credentials' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
