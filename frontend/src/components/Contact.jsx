@@ -11,7 +11,7 @@ const Contact = ({ selectedTopic = '' }) => {
     name: '',
     email: '',
     message: '',
-    website: '', // Honeypot field
+    website: '',
   });
   const [status, setStatus] = useState({ type: '', msg: '' });
   const [loading, setLoading] = useState(false);
@@ -92,32 +92,31 @@ const Contact = ({ selectedTopic = '' }) => {
   };
 
   return (
-    <section id="contact" className="bg-paper">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <section id="contact" className="bg-void py-20 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left: Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-vermilion mb-2">
-                06 // Dispatch &amp; Contact
+              <p className="font-mono text-xs uppercase tracking-widest text-signal-amber mb-2">
+                06 // Dispatch Terminal
               </p>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink mb-4">
+              <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary mb-4">
                 Get in Touch
               </h2>
-              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+              <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
                 {PROFILE.availability} Send a structured enquiry here or reach out directly via
                 email.
               </p>
             </div>
 
-            <div className="border-t border-rule pt-6 space-y-4 text-sm">
+            <div className="border-t border-hairline pt-6 space-y-4 text-sm">
               <div className="flex items-start gap-3">
-                <Mail size={18} className="text-cobalt mt-0.5 shrink-0" aria-hidden="true" />
+                <Mail size={18} className="text-signal-cyan mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-xs uppercase text-ink-muted">Email</div>
+                  <div className="font-mono text-xs uppercase text-text-muted">Email</div>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-ink font-medium hover:text-cobalt underline underline-offset-4"
+                    className="text-text-primary font-medium hover:text-signal-cyan underline underline-offset-4"
                   >
                     {PROFILE.email}
                   </a>
@@ -125,20 +124,20 @@ const Contact = ({ selectedTopic = '' }) => {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin size={18} className="text-vermilion mt-0.5 shrink-0" aria-hidden="true" />
+                <MapPin size={18} className="text-signal-amber mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-xs uppercase text-ink-muted">Location</div>
-                  <div className="text-ink font-medium">{PROFILE.location}</div>
+                  <div className="font-mono text-xs uppercase text-text-muted">Location</div>
+                  <div className="text-text-primary font-medium">{PROFILE.location}</div>
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-rule pt-6 flex flex-wrap gap-3">
+            <div className="border-t border-hairline pt-6 flex flex-wrap gap-3">
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 border border-rule bg-elevated hover:border-ink font-mono text-xs text-ink transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-panel hover:border-signal-cyan font-mono text-xs text-text-primary transition-colors"
               >
                 <Github size={14} aria-hidden="true" />
                 <span>GitHub</span>
@@ -147,7 +146,7 @@ const Contact = ({ selectedTopic = '' }) => {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 border border-rule bg-elevated hover:border-ink font-mono text-xs text-ink transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-panel hover:border-signal-cyan font-mono text-xs text-text-primary transition-colors"
               >
                 <Linkedin size={14} aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -155,16 +154,14 @@ const Contact = ({ selectedTopic = '' }) => {
             </div>
           </div>
 
-          {/* Right: Validated Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-rule bg-elevated p-6 sm:p-8 space-y-5"
+              className="border border-hairline-strong bg-obsidian p-6 sm:p-8 space-y-5"
             >
-              {/* Enquiry Type Selector */}
               <div>
-                <span className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-2">
+                <span className="block font-mono text-xs uppercase tracking-wider text-text-muted mb-2">
                   Enquiry Context
                 </span>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Enquiry type">
@@ -178,8 +175,8 @@ const Contact = ({ selectedTopic = '' }) => {
                         aria-pressed={active}
                         className={`px-3 py-1.5 font-mono text-xs border transition-colors ${
                           active
-                            ? 'bg-ink text-paper border-ink'
-                            : 'bg-paper text-ink-secondary border-rule hover:border-ink'
+                            ? 'bg-signal-cyan text-void border-signal-cyan font-semibold'
+                            : 'bg-panel text-text-secondary border-hairline hover:border-hairline-strong'
                         }`}
                       >
                         {type}
@@ -189,7 +186,6 @@ const Contact = ({ selectedTopic = '' }) => {
                 </div>
               </div>
 
-              {/* Honeypot field hidden from human users */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="website">Website</label>
                 <input
@@ -207,7 +203,7 @@ const Contact = ({ selectedTopic = '' }) => {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-1.5"
+                    className="block font-mono text-xs uppercase tracking-wider text-text-muted mb-1.5"
                   >
                     Name
                   </label>
@@ -221,14 +217,14 @@ const Contact = ({ selectedTopic = '' }) => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 bg-paper border border-rule text-ink text-sm focus:border-cobalt focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-cyan focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-1.5"
+                    className="block font-mono text-xs uppercase tracking-wider text-text-muted mb-1.5"
                   >
                     Email
                   </label>
@@ -240,7 +236,7 @@ const Contact = ({ selectedTopic = '' }) => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 bg-paper border border-rule text-ink text-sm focus:border-cobalt focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-cyan focus:outline-none"
                   />
                 </div>
               </div>
@@ -248,7 +244,7 @@ const Contact = ({ selectedTopic = '' }) => {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs uppercase tracking-wider text-ink-muted mb-1.5"
+                  className="block font-mono text-xs uppercase tracking-wider text-text-muted mb-1.5"
                 >
                   Message
                 </label>
@@ -262,7 +258,7 @@ const Contact = ({ selectedTopic = '' }) => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Share role details, project scope, timeline, or questions..."
-                  className="w-full px-3.5 py-2.5 bg-paper border border-rule text-ink text-sm focus:border-cobalt focus:outline-none resize-y"
+                  className="w-full px-3.5 py-2.5 bg-panel border border-hairline text-text-primary text-sm focus:border-signal-cyan focus:outline-none resize-y"
                 />
               </div>
 
@@ -272,8 +268,8 @@ const Contact = ({ selectedTopic = '' }) => {
                   aria-live="polite"
                   className={`p-3.5 border font-mono text-xs ${
                     status.type === 'success'
-                      ? 'border-olive bg-olive/10 text-olive'
-                      : 'border-vermilion bg-vermilion/10 text-vermilion'
+                      ? 'border-signal-emerald bg-signal-emerald/10 text-signal-emerald'
+                      : 'border-signal-rose bg-signal-rose/10 text-signal-rose'
                   }`}
                 >
                   {status.msg}
@@ -283,7 +279,7 @@ const Contact = ({ selectedTopic = '' }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-paper hover:bg-cobalt font-mono text-xs sm:text-sm font-medium transition-colors disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-signal-amber text-void hover:bg-signal-cyan font-mono text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50"
               >
                 <span>{loading ? 'Sending...' : 'Send Message'}</span>
                 <Send size={15} aria-hidden="true" />

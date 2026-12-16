@@ -32,50 +32,90 @@ export const WORKBENCH_SYSTEMS = [
     id: 'agrolink-ai',
     title: 'AgroLink AI',
     status: 'Full-Stack + AI Demo',
+    accent: '#22c55e',
     summary:
-      'Multi-tier farmer-to-consumer platform with React/TypeScript web dashboard, Expo mobile app, Node/Express + Supabase/Firebase backend, and a Python Flask price-suggestion service.',
+      'Multi-tier farmer-to-consumer platform connecting React/TypeScript web and Expo mobile clients through an Express API to Supabase, Firebase, and a Python Flask price-suggestion service.',
     repo: 'https://github.com/anshu1209ol/AgroLink',
     liveProbeEnabled: false,
+    edges: [
+      { from: '01', to: '03', label: 'REST / JWT' },
+      { from: '02', to: '03', label: 'Mobile API' },
+      { from: '03', to: '04', label: 'HTTP Proxy' },
+      { from: '03', to: '05', label: 'SQL Queries' },
+      { from: '03', to: '06', label: 'Admin SDK' },
+    ],
     nodes: [
       {
         step: '01',
-        layer: 'Web & Mobile Clients',
-        module: 'React 19 + TypeScript + Expo',
+        x: 16,
+        y: 26,
+        layer: 'Web Dashboard',
+        module: 'React 19 + TypeScript + Vite',
         detail:
-          'Vite + React + TypeScript admin/retailer dashboard (`web-app`) paired with a React Native Expo client (`mobile-app`) for farmers and buyers.',
-        artifacts: ['web-app/src/', 'mobile-app/App.js', 'supabase.ts'],
+          'Admin and retailer dashboard (`web-app`) for inventory tracking, farmer verification workflows, and demand visibility.',
+        artifacts: ['web-app/src/', 'vite.config.ts', 'tsconfig.json'],
         tradeoff:
-          'Adopted TypeScript in the web dashboard to keep marketplace, farmer verification, and rental payload shapes consistent.',
+          'Adopted TypeScript in the web dashboard to keep marketplace, verification, and rental payload shapes consistent.',
       },
       {
         step: '02',
-        layer: 'Core Backend & Auth',
-        module: 'Node.js + Express 5 + Supabase',
+        x: 16,
+        y: 74,
+        layer: 'Mobile Client',
+        module: 'React Native + Expo',
         detail:
-          'Handles farmer verification (`/api/farmers/verify`), AI engine proxying (`/api/ai/price-suggest`), and order notification endpoints.',
-        artifacts: ['backend/server.js', '@supabase/supabase-js', 'firebase-admin'],
+          'Cross-platform mobile client (`mobile-app`) for farmers and consumers featuring produce listings, local market discovery, and equipment sharing.',
+        artifacts: ['mobile-app/App.js', 'mobile-app/src/', 'eas.json'],
         tradeoff:
-          'Uses Supabase PostgreSQL as the active datastore with Firebase Admin fallback; `mongoose`/`sqlite3` in package.json are inactive dependencies.',
+          'Shared backend APIs across web and mobile rather than duplicating business logic in client apps.',
       },
       {
         step: '03',
-        layer: 'Price Suggestion Service',
+        x: 50,
+        y: 50,
+        layer: 'Core Backend & Auth',
+        module: 'Node.js + Express 5 + JWT',
+        detail:
+          'Central orchestration server (`backend/server.js`) handling `/api/farmers/verify`, `/api/ai/price-suggest`, `/api/ai/recommendations`, and `/api/orders/notify`.',
+        artifacts: ['backend/server.js', 'jsonwebtoken', 'multer'],
+        tradeoff:
+          'Separated transactional marketplace APIs in Node/Express from Python ML inference so each service scales independently.',
+      },
+      {
+        step: '04',
+        x: 84,
+        y: 20,
+        layer: 'Price Suggestion Engine',
         module: 'Python + Flask',
         detail:
-          'Dedicated Flask microservice (`/api/ai/price-suggestion`, `/api/ai/recommendations`) serving regional produce rate estimates and crop/buyer recommendations.',
+          'Microservice (`ai-engine/app.py`) serving `/api/ai/price-suggestion` and `/api/ai/recommendations` for produce rate guidance.',
         artifacts: ['ai-engine/app.py', 'ai-engine/requirements.txt', 'farmer_products_500.csv'],
         tradeoff:
           'Currently runs deterministic/mock market-rate estimation in `app.py` while `training/` holds ML training dependencies.',
       },
       {
-        step: '04',
-        layer: 'Database & Cloud Rules',
-        module: 'Supabase Postgres + Firestore',
+        step: '05',
+        x: 84,
+        y: 52,
+        layer: 'Primary Database',
+        module: 'Supabase PostgreSQL',
         detail:
-          'Defines SQL schema (`supabase_schema.sql`) and Firestore/Storage rules (`firestore.rules`, `storage.rules`) for farmer profiles and listings.',
-        artifacts: ['supabase_schema.sql', 'firestore.rules', 'firebase.json'],
+          'Active relational datastore queried by `backend/server.js` (`supabase.from("profiles")`) for verified farmer records and marketplace data.',
+        artifacts: ['supabase_schema.sql', '@supabase/supabase-js'],
         tradeoff:
-          'Separated transactional SQL tables in Supabase from Firebase mobile/cloud rules.',
+          'Uses Supabase Postgres as the active datastore; `mongoose` and `sqlite3` in package.json are inactive dependencies.',
+      },
+      {
+        step: '06',
+        x: 84,
+        y: 84,
+        layer: 'Auth & Cloud Fallback',
+        module: 'Firebase Admin + Firestore',
+        detail:
+          'Initializes `firebase-admin` when `serviceAccountKey.json` is present and defines Firestore/Storage security rules.',
+        artifacts: ['firebase.json', 'firestore.rules', 'storage.rules'],
+        tradeoff:
+          'Provides cloud sync and mobile auth fallback alongside relational Supabase tables.',
       },
     ],
   },
@@ -83,15 +123,37 @@ export const WORKBENCH_SYSTEMS = [
     id: 'floodguard-ai',
     title: 'FloodGuard AI',
     status: 'Research / Demo',
+    accent: '#38bdf8',
     summary:
       'ML-based flood risk prediction prototype analyzing 20 environmental and rainfall factors via a FastAPI + Scikit-learn/XGBoost backend, React/Leaflet dashboards, and Expo mobile client.',
     repo: 'https://github.com/anshu1209ol/FloodGuardAi',
     liveProbeEnabled: false,
+    edges: [
+      { from: '01', to: '03', label: '20 Factors' },
+      { from: '02', to: '03', label: 'POST /predict' },
+      { from: '03', to: '04', label: 'Scale + Infer' },
+      { from: '03', to: '05', label: 'High Risk >0.7' },
+      { from: '03', to: '06', label: 'Risk Feed' },
+    ],
     nodes: [
       {
         step: '01',
+        x: 16,
+        y: 26,
+        layer: 'Environmental Inputs',
+        module: '20-Factor Pydantic Schema',
+        detail:
+          'Captures MonsoonIntensity, TopographyDrainage, RiverManagement, Deforestation, Urbanization, and 15 additional environmental metrics.',
+        artifacts: ['FloodFeatures (main.py)', 'images/feature_importance.png'],
+        tradeoff:
+          'Strict Pydantic float validation ensures malformed sensor or manual inputs are rejected before model inference.',
+      },
+      {
+        step: '02',
+        x: 16,
+        y: 74,
         layer: 'Monitoring Dashboard',
-        module: 'React + Leaflet + Chart.js + Three.js',
+        module: 'React + Leaflet + Three.js',
         detail:
           'Interactive monitoring UI featuring Leaflet spatial maps, Chart.js risk gauges, i18next localization, and a Three.js spatial view (`3d_website/`).',
         artifacts: ['frontend/src/', 'react-leaflet', '3d_website/'],
@@ -99,34 +161,52 @@ export const WORKBENCH_SYSTEMS = [
           'Kept primary prediction controls in a 2D React/Leaflet dashboard while isolating Three.js spatial views.',
       },
       {
-        step: '02',
+        step: '03',
+        x: 50,
+        y: 48,
         layer: 'Prediction API',
-        module: 'Python + FastAPI + Pydantic',
+        module: 'Python + FastAPI',
         detail:
-          'Validates 20 environmental parameters (`FloodFeatures` Pydantic schema) on `/predict` and runs optional `X-API-Key` header verification.',
-        artifacts: ['backend/main.py', 'FloodFeatures schema', 'BackgroundTasks'],
+          'Serves `/predict` with optional `X-API-Key` security, computes severity (`Low <0.4`, `Moderate 0.4–0.7`, `High >0.7`), and queues alerts.',
+        artifacts: ['backend/main.py', 'verify_api_key()', 'BackgroundTasks'],
         tradeoff:
           'Chose FastAPI for strict schema validation and async background tasks without blocking HTTP responses.',
       },
       {
-        step: '03',
+        step: '04',
+        x: 84,
+        y: 22,
         layer: 'Ensemble ML Pipeline',
         module: 'Scikit-learn + XGBoost + Joblib',
         detail:
-          'Loads `flood_model.pkl` and `scaler.pkl` on startup to compute flood probability and categorize severity into Low (<0.4), Moderate (0.4–0.7), and High (>0.7).',
-        artifacts: ['models/flood_model.pkl', 'models/scaler.pkl', 'images/feature_importance.png'],
+          'Loads `flood_model.pkl` and `scaler.pkl` on startup to scale the 20 features and compute flood probability.',
+        artifacts: ['models/flood_model.pkl', 'models/scaler.pkl', 'Dockerfile'],
         tradeoff:
           'Uses a pre-trained pickled ensemble + scaler rather than live satellite/weather feeds in this demonstration build.',
       },
       {
-        step: '04',
+        step: '05',
+        x: 84,
+        y: 74,
         layer: 'Alert Dispatch Stub',
         module: 'FastAPI BackgroundTasks',
         detail:
-          'Triggers `send_email_alert()` asynchronously when severity reaches High; currently logs simulated email alerts unless SMTP credentials are configured.',
-        artifacts: ['send_email_alert()', 'alert_dashboard.html', 'mobile_app/'],
+          'Triggers `send_email_alert()` asynchronously when severity reaches High; currently logs simulated email alerts unless SMTP credentials are set.',
+        artifacts: ['send_email_alert()', 'alert_dashboard.html'],
         tradeoff:
           'Demonstrates async alert triggering cleanly without hardcoding live SMTP credentials.',
+      },
+      {
+        step: '06',
+        x: 50,
+        y: 84,
+        layer: 'Mobile Companion',
+        module: 'React Native + Expo',
+        detail:
+          'Mobile interface (`mobile_app/`) with Home, Map, Report, and Emergency screens for on-the-go risk monitoring.',
+        artifacts: ['mobile_app/src/screens/', 'BackgroundTask.js'],
+        tradeoff:
+          'Designed as a companion demonstration client consuming the FastAPI endpoints.',
       },
     ],
   },
@@ -134,47 +214,61 @@ export const WORKBENCH_SYSTEMS = [
     id: 'ansul-exe-platform',
     title: 'Ansul.exe Portfolio Platform',
     status: 'Live Architecture',
+    accent: '#ffb000',
     summary:
-      'Production full-stack portfolio pairing a React + Vite monograph frontend with a Fastify + MongoDB serverless API.',
+      'Interactive Three.js + GSAP exhibition frontend paired with a hardened Fastify 5 + MongoDB serverless API.',
     repo: 'https://github.com/anshu1209ol/anshulportfolio12',
     liveProbeEnabled: true,
+    edges: [
+      { from: '01', to: '02', label: 'Typed Actions' },
+      { from: '02', to: '03', label: 'JSON + Timeout' },
+      { from: '03', to: '04', label: 'Cached Pool' },
+    ],
     nodes: [
       {
         step: '01',
-        layer: 'Client Interface',
-        module: 'React 19 + Vite + Tailwind v4',
+        x: 14,
+        y: 50,
+        layer: 'Exhibition Client',
+        module: 'React 19 + Three.js + GSAP',
         detail:
-          'Single-source content architecture with centralized API client, timeout guards, and reduced-motion compliance.',
-        artifacts: ['src/lib/api.js', 'src/data/portfolioData.js', 'src/components/SystemsWorkbench.jsx'],
+          'WebGL shader opening, GSAP ScrollTrigger storytelling stages, spatial workbench, and command palette (`⌘K`).',
+        artifacts: ['HeroCanvas.jsx', 'SpatialWorkbench.jsx', 'ProjectExhibition.jsx'],
         tradeoff:
-          'Removed heavy decorative 3D/particle scripts in favor of semantic HTML, fast font loading, and clean CSS drafting grids.',
+          'Lazy-loads the Three.js scene and adapts rendering for reduced-motion and mobile devices.',
       },
       {
         step: '02',
-        layer: 'Validation & Spam Guard',
-        module: 'Client + Fastify Request Guards',
+        x: 38,
+        y: 50,
+        layer: 'API & Guard Layer',
+        module: 'Centralized Fetch + Honeypot',
         detail:
-          'Validates name, email syntax, and message length before persistence, paired with honeypot filtering and per-IP rate limiting.',
-        artifacts: ['POST /api/contact', 'Honeypot field', 'In-memory IP window'],
+          'Timeout-guarded `api.js` client paired with client/server validation, honeypot field, and per-IP rate limiting.',
+        artifacts: ['src/lib/api.js', 'POST /api/contact', 'Rate Limiter'],
         tradeoff:
-          'In-memory rate limiting resets on cold serverless starts, keeping zero external Redis overhead for portfolio scale.',
+          'In-memory rate limiting resets on cold serverless starts, keeping zero external Redis overhead.',
       },
       {
         step: '03',
-        layer: 'Serverless API Runtime',
+        x: 62,
+        y: 50,
+        layer: 'Serverless Runtime',
         module: 'Fastify 5 on Vercel Node',
         detail:
-          'Exports an idempotent initApp() handler for Vercel serverless while supporting local Fastify listen() during development.',
+          'Idempotent `initApp()` serverless handler with comma-separated `FRONTEND_URL` CORS and safe `503` fallback when `MONGO_URI` is unset.',
         artifacts: ['backend/server.js', 'backend/vercel.json', '@fastify/cors'],
         tradeoff:
-          'Fails safely with HTTP 503 if MONGO_URI is unconfigured instead of falling back to hardcoded credentials.',
+          'Fails safely without hardcoded credentials or `process.exit(1)` crashes.',
       },
       {
         step: '04',
+        x: 86,
+        y: 50,
         layer: 'Database Persistence',
         module: 'Mongoose 9 + MongoDB',
         detail:
-          'Caches the active connection promise across warm invocations and serves Certificate and Message collections.',
+          'Caches active connection promise across warm invocations to serve `Certificate` and `Message` collections.',
         artifacts: ['models/Certificate.js', 'models/Message.js', 'GET /api/certificates'],
         tradeoff:
           'Frontend falls back to verified static certificate records if the backend is offline, clearly labeling data source.',
