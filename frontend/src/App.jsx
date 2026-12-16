@@ -57,7 +57,7 @@ function App() {
             </div>
           }
         >
-          <ProjectExhibition />
+          <ProjectExhibition onInspectInWorkbench={setSelectedSystemId} />
           <ProfileSection />
           <CredentialsSection />
           <ServicesSection onSelectService={setSelectedServiceTopic} />
