@@ -5,7 +5,7 @@ import profilePic from '../assets/Anshul.png';
 
 const ProcessSculpture = lazy(() => import('./ProcessSculpture'));
 
-const Hero = ({ replayTrigger = 0 }) => {
+const Hero = ({ onReplayIntro }) => {
   const rootRef = useRef(null);
   const wordmarkRef = useRef(null);
 
@@ -20,20 +20,10 @@ const Hero = ({ replayTrigger = 0 }) => {
   const [phase, setPhase] = useState(() => (shouldPlayOnMount() ? 'spark' : 'resting'));
   const timelineRef = useRef(null);
 
-  const runChoreography = () => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setPhase('resting');
-      setIntroPlaying(false);
-      return;
-    }
-
+  const startTimeline = () => {
     if (timelineRef.current) {
       timelineRef.current.kill();
     }
-
-    setIntroPlaying(true);
-    setPhase('spark');
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -44,7 +34,6 @@ const Hero = ({ replayTrigger = 0 }) => {
         },
       });
 
-      // Reset states cleanly for replay
       gsap.set('.hero-mantra', { opacity: 0, y: 12 });
       gsap.set('.hero-wordmark', { opacity: 0, yPercent: 25 });
       gsap.set('.hero-photo-layer', { opacity: 0, clipPath: 'inset(18% 0% 18% 0%)' });
@@ -97,19 +86,13 @@ const Hero = ({ replayTrigger = 0 }) => {
   useEffect(() => {
     let ctx;
     if (shouldPlayOnMount()) {
-      ctx = runChoreography();
+      ctx = startTimeline();
     }
     return () => {
       if (timelineRef.current) timelineRef.current.kill();
       if (ctx) ctx.revert();
     };
   }, []);
-
-  useEffect(() => {
-    if (replayTrigger > 0) {
-      runChoreography();
-    }
-  }, [replayTrigger]);
 
   // Subtle pointer responsiveness on wordmark
   useEffect(() => {
@@ -211,7 +194,9 @@ const Hero = ({ replayTrigger = 0 }) => {
 
                 <button
                   type="button"
-                  onClick={() => runChoreography()}
+                  onClick={() => {
+                    if (onReplayIntro) onReplayIntro();
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-text-muted hover:text-text-primary transition-colors"
                 >
                   <RotateCcw size={13} aria-hidden="true" />

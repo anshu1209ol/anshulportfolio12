@@ -16,6 +16,11 @@ function App() {
   const [selectedServiceTopic, setSelectedServiceTopic] = useState('');
   const [replayTrigger, setReplayTrigger] = useState(0);
 
+  const handleReplayIntro = () => {
+    sessionStorage.removeItem('ansul_intro_seen');
+    setReplayTrigger((c) => c + 1);
+  };
+
   return (
     <div className="min-h-screen bg-void text-text-primary selection:bg-silver selection:text-void">
       <a
@@ -25,10 +30,10 @@ function App() {
         Skip to main content
       </a>
 
-      <Navigation onReplayIntro={() => setReplayTrigger((c) => c + 1)} />
+      <Navigation onReplayIntro={handleReplayIntro} />
 
       <main id="main-content">
-        <Hero replayTrigger={replayTrigger} />
+        <Hero key={replayTrigger} onReplayIntro={handleReplayIntro} />
         <FeaturedWork onInspectArchitecture={setSelectedSystemId} />
         <ArchitectureStage
           selectedSystemId={selectedSystemId}

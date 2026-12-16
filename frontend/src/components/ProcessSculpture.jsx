@@ -7,16 +7,27 @@ import * as THREE from 'three';
  * - 0.5-1.5s: interlocking folded metallic facets assemble with sweeping specular light
  * - 1.5-2.5s: sculpture recedes into the homepage ambient motif
  */
+const hasWebGLSupport = () => {
+  if (typeof window === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  } catch {
+    return false;
+  }
+};
+
 const ProcessSculpture = ({ phase = 'resting' }) => {
   const containerRef = useRef(null);
   const phaseRef = useRef(phase);
-  const [webglFailed, setWebglFailed] = useState(false);
+  const [webglSupported] = useState(hasWebGLSupport);
 
   useEffect(() => {
     phaseRef.current = phase;
   }, [phase]);
 
   useEffect(() => {
+    if (!webglSupported) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -31,7 +42,6 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
         powerPreference: 'high-performance',
       });
     } catch {
-      setWebglFailed(true);
       return;
     }
 
@@ -256,9 +266,9 @@ const ProcessSculpture = ({ phase = 'resting' }) => {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [webglSupported]);
 
-  if (webglFailed) {
+  if (!webglSupported) {
     // Optimized 2D SVG fallback when WebGL is unavailable
     return (
       <div
