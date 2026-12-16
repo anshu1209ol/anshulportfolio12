@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #111110;
-  --color-obsidian: #181816;
-  --color-panel: #1f1f1c;
-  --color-elevated: #262622;
-  --color-hairline: rgba(242, 239, 233, 0.11);
-  --color-hairline-strong: rgba(242, 239, 233, 0.24);
+  --color-void: #0b0b0d;
+  --color-obsidian: #131317;
+  --color-panel: #1a1a20;
+  --color-elevated: #23232b;
+  --color-hairline: rgba(244, 242, 237, 0.1);
+  --color-hairline-strong: rgba(244, 242, 237, 0.24);
 
-  --color-text-primary: #f2efe9;
-  --color-text-secondary: #b5b0a6;
-  --color-text-muted: #7d7971;
+  --color-text-primary: #f4f2ed;
+  --color-text-secondary: #c8c6c0;
+  --color-text-muted: #7e7d78;
 
-  --color-accent: #ff4d2e;
+  --color-silver: #d4d2cc;
+  --color-accent: #e0dcd3;
 
   --font-display: 'Syne', system-ui, sans-serif;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
@@ -36,12 +37,12 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: 'Syne', system-ui, sans-serif;
     letter-spacing: -0.03em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-silver);
     outline-offset: 3px;
   }
 }
@@ -63,10 +64,10 @@
   background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(242, 239, 233, 0.16);
+  background: rgba(200, 198, 192, 0.2);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+  background: var(--color-silver);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,7 +85,7 @@
 }
 
 @media print {
-  header, nav, .no-print {
+  header, nav, .no-print, canvas {
     display: none !important;
   }
   body {

@@ -14,20 +14,21 @@ const Contact = lazy(() => import('./components/Contact'));
 function App() {
   const [selectedSystemId, setSelectedSystemId] = useState(WORKBENCH_SYSTEMS[0].id);
   const [selectedServiceTopic, setSelectedServiceTopic] = useState('');
+  const [replayTrigger, setReplayTrigger] = useState(0);
 
   return (
-    <div className="min-h-screen bg-void text-text-primary selection:bg-accent selection:text-text-primary">
+    <div className="min-h-screen bg-void text-text-primary selection:bg-silver selection:text-void">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-text-primary focus:text-xs"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-text-primary focus:text-void focus:text-xs"
       >
         Skip to main content
       </a>
 
-      <Navigation />
+      <Navigation onReplayIntro={() => setReplayTrigger((c) => c + 1)} />
 
       <main id="main-content">
-        <Hero />
+        <Hero replayTrigger={replayTrigger} />
         <FeaturedWork onInspectArchitecture={setSelectedSystemId} />
         <ArchitectureStage
           selectedSystemId={selectedSystemId}
