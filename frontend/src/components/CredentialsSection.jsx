@@ -1,12 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Award,
   Download,
   ExternalLink,
   FileText,
   Printer,
   RefreshCw,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import {
@@ -77,34 +75,28 @@ const CredentialsSection = () => {
   };
 
   return (
-    <section id="credentials" className="border-b border-hairline bg-void py-20 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="credentials" className="border-b border-hairline bg-void py-24 sm:py-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-signal-amber mb-2">
-              04 // Credentials, Certificates &amp; Résumé
+          <div className="space-y-3">
+            <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">
+              Credentials
             </p>
             <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary">
-              Verified Records &amp; Documents
+              Certificates, Awards &amp; Résumé
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-xs">
-            <span
-              className={`px-3 py-1 border ${
-                dataSource === 'live'
-                  ? 'border-signal-emerald/50 text-signal-emerald bg-signal-emerald/10'
-                  : 'border-hairline text-text-secondary bg-panel'
-              }`}
-            >
-              Source: {loading ? 'Checking...' : dataSource === 'live' ? 'MongoDB Live' : 'Verified Archive'}
+          <div className="flex items-center gap-3 text-xs">
+            <span className="px-3 py-1 border border-hairline bg-obsidian text-text-secondary">
+              {loading ? 'Checking...' : dataSource === 'live' ? 'MongoDB Live' : 'Verified Archive'}
             </span>
             <button
               type="button"
               onClick={loadCertificates}
               disabled={loading}
-              aria-label="Refresh certificates from backend"
-              className="p-2 border border-hairline bg-panel hover:border-signal-cyan text-text-primary transition-colors disabled:opacity-50"
+              aria-label="Refresh certificates"
+              className="p-2 border border-hairline bg-obsidian hover:border-accent text-text-primary transition-colors disabled:opacity-50"
             >
               <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
             </button>
@@ -112,109 +104,84 @@ const CredentialsSection = () => {
         </div>
 
         {apiNotice && (
-          <div className="px-4 py-2.5 border border-hairline bg-panel font-mono text-xs text-text-secondary">
+          <div className="px-4 py-2.5 border border-hairline bg-obsidian text-xs text-text-secondary">
             {apiNotice}
           </div>
         )}
 
-        <div>
-          <h3 className="font-mono text-xs uppercase tracking-widest text-text-muted border-b border-hairline pb-2 mb-6">
-            Technical Certificates
-          </h3>
-
-          {loading ? (
-            <div className="py-10 font-mono text-xs text-text-muted">
-              Loading certificate records...
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {certs.map((cert, index) => (
-                <article
-                  key={cert._id || `${cert.title}-${index}`}
-                  className={`border p-5 flex flex-col justify-between bg-obsidian ${
-                    cert.featured ? 'border-signal-amber/50' : 'border-hairline'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-signal-cyan">
-                        <ShieldCheck size={14} aria-hidden="true" />
-                        <span>{cert.issuer}</span>
-                      </span>
-                      <span className="font-mono text-xs text-text-muted">{cert.date}</span>
-                    </div>
-                    <h4 className="text-lg font-display font-bold text-text-primary mb-2">
-                      {cert.title}
-                    </h4>
-                    <p className="text-sm text-text-secondary leading-relaxed mb-5">
-                      {cert.description}
-                    </p>
+        {loading ? (
+          <div className="py-10 text-xs text-text-muted">Loading certificates...</div>
+        ) : (
+          <div className="border-t border-hairline divide-y divide-hairline">
+            {certs.map((cert, index) => (
+              <div
+                key={cert._id || `${cert.title}-${index}`}
+                className="py-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
+              >
+                <div className="md:col-span-5">
+                  <h3 className="text-lg font-display font-bold text-text-primary">{cert.title}</h3>
+                  <div className="text-xs text-text-muted mt-0.5">
+                    {cert.issuer} · {cert.date}
                   </div>
-
-                  <div className="pt-3 border-t border-hairline flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openDocument(
-                          cert.title,
-                          cert.pdfUrl,
-                          `${cert.title.replace(/[^a-z0-9]/gi, '_')}.pdf`
-                        )
-                      }
-                      className="font-mono text-xs font-medium text-signal-amber hover:text-signal-cyan underline underline-offset-4"
-                    >
-                      Preview PDF
-                    </button>
-                    <a
-                      href={encodeURI(cert.pdfUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-text-secondary hover:text-text-primary"
-                    >
-                      <span>Open Tab</span>
-                      <ExternalLink size={12} aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div>
-          <h3 className="font-mono text-xs uppercase tracking-widest text-text-muted border-b border-hairline pb-2 mb-6">
-            Awards &amp; Participations
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {AWARDS_AND_ACTIVITIES.map((item) => (
-              <div key={item.title} className="border border-hairline bg-panel/60 p-5">
-                <div className="flex items-center gap-2 font-mono text-xs text-signal-amber mb-1.5">
-                  <Award size={14} aria-hidden="true" />
-                  <span>{item.event}</span>
                 </div>
+                <p className="md:col-span-5 text-sm text-text-secondary">{cert.description}</p>
+                <div className="md:col-span-2 md:text-right flex md:justify-end gap-4 text-xs">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openDocument(
+                        cert.title,
+                        cert.pdfUrl,
+                        `${cert.title.replace(/[^a-z0-9]/gi, '_')}.pdf`
+                      )
+                    }
+                    className="text-text-primary border-b border-accent pb-0.5 hover:text-accent transition-colors"
+                  >
+                    Preview
+                  </button>
+                  <a
+                    href={encodeURI(cert.pdfUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-text-secondary hover:text-text-primary"
+                  >
+                    <span>Open</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div>
+          <h3 className="text-xs uppercase tracking-widest text-text-muted mb-6">
+            Awards &amp; Community
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {AWARDS_AND_ACTIVITIES.map((item) => (
+              <div key={item.title} className="border-t border-hairline pt-4 space-y-1">
+                <div className="text-xs text-accent">{item.event}</div>
                 <h4 className="text-base font-display font-bold text-text-primary">{item.title}</h4>
-                <p className="font-mono text-xs text-text-muted mt-0.5 mb-2">{item.organization}</p>
-                <p className="text-sm text-text-secondary">{item.description}</p>
+                <div className="text-xs text-text-muted">{item.organization}</div>
+                <p className="text-sm text-text-secondary pt-1">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div id="resume" className="border border-signal-cyan/40 bg-obsidian p-6 sm:p-8">
+        <div id="resume" className="border border-hairline bg-obsidian p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-signal-cyan">
-                <FileText size={14} aria-hidden="true" />
-                <span>Curriculum Vitae / Résumé</span>
-              </div>
+              <div className="text-xs uppercase tracking-widest text-accent">Résumé</div>
               <h3 className="text-2xl font-display font-bold text-text-primary">
                 {RESUME_CONFIG.available
                   ? 'View or Download Résumé PDF'
                   : 'Engineering Dossier & Résumé'}
               </h3>
-              <p className="text-sm sm:text-base text-text-secondary">
+              <p className="text-sm text-text-secondary">
                 {RESUME_CONFIG.available
-                  ? `Updated ${RESUME_CONFIG.lastUpdated}. Available for in-browser viewing or direct PDF download.`
+                  ? `Updated ${RESUME_CONFIG.lastUpdated}. Available for viewing or PDF download.`
                   : RESUME_CONFIG.note}
               </p>
             </div>
@@ -227,17 +194,17 @@ const CredentialsSection = () => {
                     onClick={() =>
                       openDocument('Ansul — Résumé', RESUME_CONFIG.pdfUrl, RESUME_CONFIG.fileName)
                     }
-                    className="inline-flex items-center gap-2 px-4 py-2.5 border border-hairline-strong bg-panel text-text-primary hover:border-signal-cyan font-mono text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 border border-hairline-strong text-text-primary hover:border-accent text-xs transition-colors"
                   >
-                    <FileText size={15} aria-hidden="true" />
+                    <FileText size={14} aria-hidden="true" />
                     <span>View Résumé</span>
                   </button>
                   <a
                     href={encodeURI(RESUME_CONFIG.pdfUrl)}
                     download={RESUME_CONFIG.fileName}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-signal-cyan text-void hover:opacity-90 font-mono text-xs font-semibold transition-opacity"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-text-primary text-void hover:bg-accent hover:text-text-primary text-xs font-medium transition-colors"
                   >
-                    <Download size={15} aria-hidden="true" />
+                    <Download size={14} aria-hidden="true" />
                     <span>Download PDF</span>
                   </a>
                 </>
@@ -246,14 +213,14 @@ const CredentialsSection = () => {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-signal-amber text-void hover:bg-signal-cyan font-mono text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-text-primary text-void hover:bg-accent hover:text-text-primary text-xs font-medium transition-colors"
                   >
-                    <Printer size={15} aria-hidden="true" />
+                    <Printer size={14} aria-hidden="true" />
                     <span>Print Dossier</span>
                   </button>
                   <a
                     href={`mailto:${PROFILE.email}?subject=Request%20for%20Resume%20PDF`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 border border-hairline-strong bg-panel text-text-primary hover:border-signal-cyan font-mono text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 border border-hairline-strong text-text-primary hover:border-accent text-xs transition-colors"
                   >
                     <span>Request PDF via Email</span>
                   </a>
@@ -276,15 +243,15 @@ const CredentialsSection = () => {
             className="bg-obsidian border border-hairline-strong w-full max-w-4xl h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 border-b border-hairline flex items-center justify-between gap-4 bg-panel">
-              <div className="font-mono text-xs sm:text-sm font-semibold text-text-primary truncate">
+            <div className="px-4 py-3 border-b border-hairline flex items-center justify-between gap-4">
+              <div className="text-xs sm:text-sm font-medium text-text-primary truncate">
                 {activeDoc.title}
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <a
                   href={activeDoc.url}
                   download={activeDoc.downloadName}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-signal-cyan text-void font-mono text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-text-primary text-void hover:bg-accent hover:text-text-primary text-xs font-medium transition-colors"
                 >
                   <Download size={13} aria-hidden="true" />
                   <span>Download</span>
@@ -293,27 +260,23 @@ const CredentialsSection = () => {
                   href={activeDoc.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hairline bg-obsidian text-text-primary hover:border-signal-cyan font-mono text-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hairline text-text-primary hover:border-accent text-xs"
                 >
                   <ExternalLink size={13} aria-hidden="true" />
-                  <span>New Tab</span>
+                  <span>Open</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setActiveDoc(null)}
                   aria-label="Close document preview"
-                  className="p-1.5 border border-hairline text-text-primary hover:border-signal-rose"
+                  className="p-1.5 text-text-secondary hover:text-text-primary"
                 >
                   <X size={16} />
                 </button>
               </div>
             </div>
             <div className="flex-1 bg-void">
-              <iframe
-                src={activeDoc.url}
-                title={activeDoc.title}
-                className="w-full h-full border-0"
-              />
+              <iframe src={activeDoc.url} title={activeDoc.title} className="w-full h-full border-0" />
             </div>
           </div>
         </div>

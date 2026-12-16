@@ -12,19 +12,14 @@ const ServicesSection = ({ onSelectService }) => {
 
   return (
     <section id="services" className="border-b border-hairline bg-obsidian py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-signal-amber mb-2">
-              05 // Collaboration &amp; Capabilities
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary">
-              Ways We Can Work Together
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-text-secondary max-w-md">
-            Open to software engineering internships, full-stack roles, and scoped freelance builds.
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="max-w-xl space-y-3 mb-12">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">
+            Capabilities
           </p>
+          <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary">
+            How I can help.
+          </h2>
         </div>
 
         <div className="border-t border-hairline divide-y divide-hairline">
@@ -33,14 +28,12 @@ const ServicesSection = ({ onSelectService }) => {
               key={service.id}
               className="py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center group"
             >
-              <div className="lg:col-span-1 font-mono text-xs text-signal-amber">
-                0{idx + 1}
-              </div>
+              <div className="lg:col-span-1 text-xs text-text-muted">0{idx + 1}</div>
               <div className="lg:col-span-4">
-                <h3 className="text-xl sm:text-2xl font-display font-bold text-text-primary group-hover:text-signal-amber transition-colors">
+                <h3 className="text-xl font-display font-bold text-text-primary group-hover:text-accent transition-colors">
                   {service.title}
                 </h3>
-                <div className="font-mono text-xs text-text-muted mt-1">{service.scope}</div>
+                <div className="text-xs text-text-muted mt-1">{service.scope}</div>
               </div>
               <p className="lg:col-span-5 text-sm text-text-secondary leading-relaxed">
                 {service.description}
@@ -49,10 +42,10 @@ const ServicesSection = ({ onSelectService }) => {
                 <button
                   type="button"
                   onClick={() => handleSelect(service.title)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 border border-hairline bg-void text-text-primary hover:border-signal-amber hover:text-signal-amber font-mono text-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs text-text-primary border-b border-hairline-strong hover:border-accent pb-0.5 transition-colors"
                 >
                   <span>Enquire</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <ArrowUpRight size={13} aria-hidden="true" />
                 </button>
               </div>
             </div>

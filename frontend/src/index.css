@@ -1,22 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #07090d;
-  --color-obsidian: #0d1118;
-  --color-panel: #121822;
-  --color-elevated: #171f2c;
-  --color-hairline: rgba(255, 255, 255, 0.1);
-  --color-hairline-strong: rgba(255, 255, 255, 0.22);
+  --color-void: #111110;
+  --color-obsidian: #181816;
+  --color-panel: #1f1f1c;
+  --color-elevated: #262622;
+  --color-hairline: rgba(242, 239, 233, 0.11);
+  --color-hairline-strong: rgba(242, 239, 233, 0.24);
 
-  --color-text-primary: #f4f6f8;
-  --color-text-secondary: #a1acb8;
-  --color-text-muted: #697586;
+  --color-text-primary: #f2efe9;
+  --color-text-secondary: #b5b0a6;
+  --color-text-muted: #7d7971;
 
-  --color-signal-amber: #ffb000;
-  --color-signal-cyan: #5ce1e6;
-  --color-signal-emerald: #22c55e;
-  --color-signal-rose: #f43f5e;
-  --color-signal-violet: #a78bfa;
+  --color-accent: #ff4d2e;
 
   --font-display: 'Syne', system-ui, sans-serif;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
@@ -41,54 +37,43 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal-cyan);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 }
 
-/* Spatial coordinate grid */
-.spatial-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Animated SVG data flow */
-@keyframes flowDash {
+@keyframes flowPulse {
   to {
-    stroke-dashoffset: -24;
+    stroke-dashoffset: -28;
   }
 }
 
-.animate-flow-dash {
-  animation: flowDash 1.4s linear infinite;
+.animate-flow-pulse {
+  animation: flowPulse 1.5s linear infinite;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
+  background: rgba(242, 239, 233, 0.16);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-signal-cyan);
+  background: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-flow-dash {
+  .animate-flow-pulse {
     animation: none;
   }
   *, *::before, *::after {
@@ -99,7 +84,7 @@
 }
 
 @media print {
-  header, nav, .no-print, canvas {
+  header, nav, .no-print {
     display: none !important;
   }
   body {
